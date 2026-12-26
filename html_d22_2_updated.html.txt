@@ -1,0 +1,3557 @@
+html_d22_2_updated.html
+100%
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Racing+Sans+One&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#8b0000">
+  <link rel="manifest" href="https://roalgolf.github.io/GPS/manifest.json">
+
+  <style>
+    :root {
+      color-scheme: light;
+      --alabaster: #f8f7f4;
+      --vry-lt-slate: #aebac9;
+      --lt-slate: #a0aec2;
+      --slate: #8fa0b7;
+      --md-slate: #7688a1;
+      --dk-slate: #5f718a;
+      --ink: #17221c;
+      --dk-green: #17221c;
+      --red: #d00000;
+      --darkred: #a80000;
+      --white: #ffffff;
+      --GREEN: #00ff00;
+      --PINK: #ff00ff;
+      --danger: #a32929;
+
+      /* DIRTY 22 COLORS */
+      --d22-pos: #1e7e34;
+      --d22-neg: #d00000;
+      --d22-escrow: #e67e22;
+      --d22-greenie-bg: #d4edda;
+      --d22-greenie-nopar-bg: #f8d7da;
+
+      /* SCORECARD COLUMN WIDTHS */
+      --hole-width: 8.75%;
+      --par-width: 4.375%;
+      --hcp-width: 4.375%;
+      --par3-width: 8.75%;
+      --pot-width: 8.75%;
+      --player-share-width: 65%;
+      --d22-ratio: 0.33;
+      --score-ratio: 0.34;
+      --putt-ratio: 0.33;
+
+      /* SCORECARD ROW HEIGHT */
+      --sc-row-height: 33px;
+
+      /* SCORECARD FONT SIZES */
+      --sc-font-title: 20px;
+      --sc-font-table: 11px;
+      --sc-font-hole: 13px;
+      --sc-font-hole-head: 10px;
+      --sc-font-par3-head: 10px;
+      --sc-font-pot-head: 10px;
+      --sc-font-pot: 11px;
+      --sc-font-group: 16px;
+      --sc-font-player-init: 16px;
+      --sc-font-player-ch: 16px;
+      --sc-font-par-head: 10px;
+      --sc-font-hcp-head: 10px;
+      --sc-font-par-cell: 12.5px;
+      --sc-font-hcp-cell: 11px;
+      --sc-font-subhead: 10px;
+      --sc-font-score: 18px;
+      --sc-font-putt: 13px;
+      --sc-font-putt-dot: 12px;
+      --sc-font-d22-pts: 11px;
+      --sc-font-d22-escrow: 11px;
+      --sc-font-par3: 10px;
+      --sc-font-subtotal: 15px;
+      --sc-font-sub-par: 15px;
+      --sc-font-sub-hcp: 15px;
+      --sc-font-sub-score: 18px;
+      --sc-font-sub-putt: 11px;
+      --sc-font-sub-label: 10px;
+      --sc-font-footer: 22px;
+      --sc-font-total-label: 12px;
+      --sc-font-total-par: 15px;
+      --sc-font-total-hcp: 15px;
+      --sc-font-total-score: 20px;
+      --sc-font-total-putt: 11px;
+      --sc-font-footer-small: 10px;
+      --sc-font-mark: 16px;
+      --sc-font-jw-table: 10px;
+      --sc-font-jw-score: 14px;
+      --sc-font-jw-subtotal: 16px;
+      --sc-font-jw-label: 10px;
+      --sc-font-jw-footer: 16px;
+      --sc-font-jw-footer-label: 10px;
+
+      /* SCORE ENTRY FONT SIZES */
+      --entry-font-timer: 14px;
+      --entry-font-picker: 12px;
+      --entry-font-picker-option: 14px;
+      --entry-font-badge: 10px;
+      --entry-font-hole-label: 15px;
+      --entry-font-hole-number: 60px;
+      --entry-font-meta-label: 20px;
+      --entry-font-meta-value: 30px;
+      --entry-font-player-name: 30px;
+      --entry-font-player-dot: 30px;
+      --entry-font-player-badge: 10px;
+      --entry-font-score: 50px;
+      --entry-font-score-btn: 30px;
+      --entry-font-putts-label: 20px;
+      --entry-font-putts-count: 35px;
+      --entry-font-putt-btn: 25px;
+      --entry-font-greenie-label: 14px;
+      --entry-font-greenie-select: 15px;
+      --entry-font-nav-btn: 20px;
+      --entry-font-round-action: 20px;
+      --entry-font-overlay-title: 30px;
+      --entry-font-overlay-sub: 15px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 10px 10px 68px;
+      background: var(--dk-green);
+      color: var(--ink);
+      font-family: 'Nunito', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      transition: background .2s ease;
+    }
+
+    /* Past-round green theme (#006b54) when viewing/editing a round from history */
+    body.history-mode {
+      --dk-green: #07261f;
+      --red: #006b54;
+      --darkred: #004d3c;
+    }
+    body.history-mode .sc-table tfoot tr.sc-net-row td { background: #005744; }
+    body.history-mode .sc-table tfoot tr.sc-net-row td.sc-par-total { background: #004233; }
+    body.history-mode .jw-table-13-18 tfoot tr.jw-grandtotal-row td.jw-gt-won-spacer { background: #006b54; }
+
+    .history-badge {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: .6px;
+      text-transform: uppercase;
+      vertical-align: middle;
+    }
+    body.history-mode .history-badge { display: inline-flex; }
+    .hole-card .history-badge {
+      margin-bottom: 4px;
+      background: rgba(255, 255, 255, .2);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, .55);
+      font-size: var(--entry-font-badge);
+    }
+    .sc-header .history-badge {
+      background: #006b54;
+      color: var(--white);
+    }
+
+    button, select { font-family: inherit; }
+    button {
+      border: 0;
+      border-radius: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    button:disabled { opacity: .50; cursor: wait; }
+
+    .app { max-width: 620px; margin: 0 auto; }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      margin-bottom: 15px;
+    }
+    .topbar.hidden,
+    .home-view.hidden,
+    .scorecard-view.hidden,
+    .entry-view.hidden,
+    .menu-view.hidden,
+    .round-setup-view.hidden,
+    .setup-save-btn.hidden,
+    .setup-return-btn.hidden,
+    .card-toggle-btn.hidden,
+    .round-actions.hidden,
+    .greenie-card.hidden,
+    .menu-delete-panel.hidden,
+    .menu-card > .hidden {
+      display: none !important;
+    }
+
+    /* Home / Opening Screen */
+    .home-view {
+      position: relative;
+      min-height: calc(100dvh - 20px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 12px 4px 16px;
+      overflow: hidden;
+    }
+    .home-hero {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px 12px;
+      z-index: 1;
+    }
+    .logo-wheel-wrap {
+      position: relative;
+      width: 246px;
+      height: 246px;
+      margin: 0 auto 22px;
+      border-radius: 50%;
+      background: #ffffff;
+      overflow: hidden;
+      box-shadow: 0 0 0 12px rgba(255, 255, 255, 0.06), 0 0 0 22px rgba(255, 255, 255, 0.03);
+    }
+    .logo-layer-outer,
+    .logo-layer-inner {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      pointer-events: none;
+      user-select: none;
+    }
+    .logo-layer-outer { animation: spinLogoRing 28s linear infinite; }
+    .logo-layer-inner {
+      clip-path: circle(23% at 50% 50%);
+      -webkit-clip-path: circle(23% at 50% 50%);
+      transform: scale(1.06);
+      z-index: 2;
+    }
+    @keyframes spinLogoRing {
+      from { transform: scale(1.06) rotate(0deg); }
+      to { transform: scale(1.06) rotate(360deg); }
+    }
+    .home-title {
+      margin: 0;
+      color: var(--white);
+      font-size: 27px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .home-subtitle {
+      margin: 6px 0 0;
+      color: #9ba8a1;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+    }
+    .home-actions {
+      display: flex;
+      gap: 12px;
+      width: 100%;
+      margin-top: auto;
+      z-index: 1;
+    }
+    .home-btn {
+      flex: 1;
+      min-height: 60px;
+      padding: 12px 10px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform .1s ease;
+    }
+    .home-btn:active { transform: scale(.90); }
+    .home-btn.primary {
+      background: var(--red);
+      color: var(--white);
+      border: 1.5px solid rgba(255, 255, 255, .25);
+    }
+    .home-btn.secondary {
+      background: var(--alabaster);
+      color: var(--ink);
+      border: 1.5px solid var(--alabaster);
+    }
+    .home-footer-tag {
+      text-align: center;
+      color: #7c8b83;
+      font-size: 11px;
+      font-weight: 700;
+      margin-top: 12px;
+      letter-spacing: .4px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: stretch;
+      width: 100%;
+      gap: 6px;
+    }
+    .card-toggle-btn {
+      flex: 1 1 0;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 4px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(255, 255, 255, .45);
+      background: rgba(255, 255, 255, .1);
+      color: var(--white);
+      font-size: 10.5px;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: .2px;
+      text-transform: uppercase;
+      text-align: center;
+      transition: transform .1s ease, background .15s ease, border-color .15s ease, opacity .2s ease;
+    }
+    .card-toggle-btn:active { transform: scale(.90); }
+    .card-toggle-btn[aria-expanded="true"] {
+      background: var(--red);
+      border-color: rgba(255, 255, 255, .75);
+    }
+
+    /* Footer row */
+    .app-footer-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 8px;
+      margin-top: 20px;
+      padding: 0 2px 8px;
+    }
+    .app-footer-meta { grid-column: 2; text-align: center; }
+    .app-footer-meta .live-users-badge { padding-top: 0; margin: 0; }
+    .app-footer-meta .hint { margin: 4px 0 0; }
+    .version-tag { opacity: 0.85; }
+    .footer-gps-btn {
+      grid-column: 3;
+      justify-self: end;
+      width: 100%;
+      max-width: 144px;
+      min-height: 44px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 4px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(255, 255, 255, .45);
+      background: rgba(255, 255, 255, .1);
+      color: var(--white);
+      font-size: 10.5px;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: .2px;
+      text-transform: uppercase;
+      text-align: center;
+      text-decoration: none;
+      transition: transform .1s ease, background .15s ease, border-color .15s ease;
+    }
+    .footer-gps-btn:active {
+      transform: scale(.90);
+      background: var(--red);
+      border-color: rgba(255, 255, 255, .75);
+    }
+
+    /* Hole Card & Timer */
+    .hole-card .timer-box {
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 16px 16px 10px;
+      z-index: 2;
+    }
+    .timer-display {
+      font-family: inherit;
+      color: var(--white);
+      font-size: var(--entry-font-timer);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: .4px;
+      line-height: 1.2;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 255, 255, .75);
+      background: rgba(0, 0, 0, .25);
+      white-space: nowrap;
+    }
+    .timer-display.hidden { display: none; }
+    .hole-card {
+      position: relative;
+      background: var(--red);
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 20px;
+      padding: 10px;
+      text-align: center;
+    }
+    .hole-label { font-size: 12px; letter-spacing: .5px; opacity: .85; font-weight: 700; text-transform: uppercase; }
+    .hole-number { font-size: 36px; line-height: 1.05; font-weight: 900; margin: 4px 0 5px; }
+    .hole-meta { display: flex; justify-content: center; gap: 50px; }
+    .meta-item { min-width: 64px; }
+    .meta-label { display: block; font-size: 11px; opacity: .85; text-transform: uppercase; letter-spacing: .5px; }
+    .meta-value { display: block; font-size: 23px; font-weight: 800; margin-top: 2px; }
+    #entryView .hole-label { font-size: var(--entry-font-hole-label); }
+    #entryView .hole-number { font-size: var(--entry-font-hole-number); }
+    #entryView .meta-label { font-size: var(--entry-font-meta-label); }
+    #entryView .meta-value { font-size: var(--entry-font-meta-value); }
+
+    .hole-card .hole-picker {
+      position: absolute;
+      top: 0;
+      right: 0;
+      display: inline-flex;
+      align-items: center;
+      margin: 0;
+      padding: 10px 10px 16px 16px;
+      background: transparent;
+      border: 0;
+      border-radius: 999px;
+      transition: transform .1s ease;
+    }
+    .hole-card .hole-picker:active { transform: scale(.80); }
+    .hole-card .hole-picker label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+    .hole-card .hole-picker select {
+      appearance: none;
+      -webkit-appearance: none;
+      padding: 8px 24px 8px 11px;
+      border: 1.5px solid rgba(255, 255, 255, .75);
+      border-radius: 999px;
+      background: rgba(0, 0, 0, .25) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='white' d='M1 1l4 4 4-4'/%3E%3C/svg%3E") right 9px center / 9px 6px no-repeat;
+      color: var(--white);
+      font-size: var(--entry-font-picker);
+      font-weight: 800;
+      letter-spacing: .5px;
+      line-height: 1.2;
+      cursor: pointer;
+    }
+    .hole-card .hole-picker select option {
+      background: white;
+      color: var(--ink);
+      font-size: var(--entry-font-picker-option);
+    }
+    .hole-card .hole-picker select:disabled { opacity: .85; }
+
+    /* Players & Score Entry */
+    .players { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
+    .player {
+      position: relative;
+      background: var(--alabaster);
+      border: 1.5px solid var(--alabaster);
+      border-radius: 14px;
+      padding: 10px;
+      text-align: center;
+      min-width: 0;
+      transition: opacity .2s ease, background .2s ease, border-color .2s ease;
+    }
+    .player.player-hidden { display: none !important; }
+    .player.saved { background: #edf6f0; border-color: #2d7a53; }
+    .player-saved-badge {
+      position: absolute;
+      top: 6px;
+      right: 8px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: #2d7a53;
+      color: var(--white);
+      font-size: var(--entry-font-player-badge);
+      font-weight: 900;
+      letter-spacing: .5px;
+      text-transform: uppercase;
+    }
+    .player-name {
+      color: var(--dk-slate);
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: .5px;
+      overflow-wrap: anywhere;
+      min-height: 15px;
+    }
+    #entryView .player-name { font-size: var(--entry-font-player-name); }
+    #entryView .player-stroke-dot { font-size: var(--entry-font-player-dot); line-height: 1; vertical-align: baseline; }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 8px 0 4px;
+      padding: 0 4px;
+    }
+    .score {
+      font-size: 36px;
+      line-height: 1;
+      font-weight: 800;
+      margin: 0;
+      min-width: 1.6ch;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+    #entryView .score { font-size: var(--entry-font-score); }
+    .score.blank, .putts-count.blank { color: #aab5ae; }
+
+    .putts-section { border-top: 1px solid var(--dk-slate); margin-top: 10px; padding-top: 8px; }
+    .putts-label {
+      color: var(--dk-slate);
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: .5px;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    #entryView .putts-label { font-size: var(--entry-font-putts-label); }
+    .putts-section .controls { margin: 4px 0 2px; padding: 0 8px; }
+    .putts-count {
+      font-size: 25px;
+      line-height: 1;
+      font-weight: 900;
+      margin: 0;
+      min-width: 1.5ch;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+    #entryView .putts-count { font-size: var(--entry-font-putts-count); }
+
+    .putt-btn {
+      width: 40px;
+      height: 30px;
+      border-radius: 9px;
+      color: white;
+      background: var(--dk-slate);
+      font-size: 20px;
+      box-shadow: 2.5px 2.5px 5px rgba(0,0,0,.75);
+    }
+    #entryView .putt-btn { font-size: var(--entry-font-putt-btn); }
+    .putt-btn.plus { background: var(--red); }
+
+    .score-btn {
+      width: 45px;
+      height: 35px;
+      border-radius: 11px;
+      color: white;
+      background: var(--red);
+      font-size: 24px;
+      box-shadow: 2.5px 2.5px 5px rgba(0,0,0,.75);
+    }
+    #entryView .score-btn { font-size: var(--entry-font-score-btn); }
+    .score-btn.minus { background: var(--dk-slate); }
+    .putt-btn:active, .score-btn:active, .nav-btn:active { transform: scale(.80); }
+
+    .navigation { display: flex; gap: 12px; margin-top: 12px; }
+    .nav-btn { flex: 1; min-height: 54px; background: var(--alabaster); color: var(--red); font-size: 16px; }
+    #entryView .nav-btn { font-size: var(--entry-font-nav-btn); }
+    .nav-btn.next { background: var(--red); color: white; }
+    .nav-btn:disabled { opacity: .65; }
+
+    .round-actions { display: flex; gap: 12px; margin-top: 10px; }
+    .round-action-btn {
+      flex: 1;
+      min-height: 54px;
+      padding: 8px 10px;
+      font-size: 14px;
+      line-height: 1.2;
+      background: rgba(255, 255, 255, .12);
+      color: var(--white);
+      border: 1.5px solid rgba(255, 255, 255, .55);
+    }
+    #entryView .round-action-btn { font-size: var(--entry-font-round-action); }
+    .round-action-btn.primary { background: var(--red); color: var(--white); border-color: rgba(255, 255, 255, .75); }
+
+    /* Status & Live Users */
+    .status {
+      min-height: 0;
+      margin: 12px 2px 0;
+      text-align: center;
+      color: var(--dk-slate);
+      font-size: 12px;
+    }
+    .status.error { color: var(--danger); font-weight: 700; }
+    .status.offline { color: #f0c36d; font-weight: 800; }
+    .status button.retry-btn {
+      margin-left: 6px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--danger);
+      color: var(--white);
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .live-users-badge {
+      margin: 0 2px;
+      padding-top: 25px;
+      text-align: center;
+      color: var(--alabaster);
+      font-size: 12px;
+      font-weight: 800;
+      opacity: 0.85;
+      letter-spacing: .4px;
+      min-height: 16px;
+    }
+    .hint { text-align: center; color: var(--dk-slate); font-size: 15px; line-height: 1.4; margin: 8px 8px 0; }
+
+    /* Overlay */
+    .next-hole-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #070d0a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .18s ease;
+    }
+    .next-hole-overlay.visible { opacity: 1; pointer-events: auto; }
+    .next-hole-overlay .logo-wheel-wrap { width: 190px; height: 190px; margin-bottom: 18px; }
+    .next-hole-overlay-title { color: var(--white); font-size: var(--entry-font-overlay-title); font-weight: 900; letter-spacing: .8px; text-transform: uppercase; }
+    .next-hole-overlay-sub { margin-top: 6px; color: #9ba8a1; font-size: var(--entry-font-overlay-sub); font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
+
+    /* Menu */
+    .menu-view { display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
+    #normalMenuOptions, #historyMenuOptions { display: flex; flex-direction: column; gap: 8px; }
+    .menu-card { background: var(--white); color: var(--ink); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+    .menu-header { margin-bottom: 2px; }
+    .menu-item-btn {
+      width: 100%;
+      min-height: 52px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #ffffff;
+      color: var(--ink);
+      border: 1.5px solid var(--lt-slate);
+      font-size: 15px;
+      font-weight: 800;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: transform .1s ease;
+    }
+    .menu-item-btn > span:last-child { font-size: 24px; line-height: 1; font-weight: 900; }
+    .menu-item-btn.danger { background: var(--red); color: var(--white); border-color: var(--red); }
+
+    .menu-delete-panel { display: flex; flex-direction: column; gap: 8px; padding: 10px; border: 1.5px solid var(--lt-slate); border-radius: 12px; background: #f8f9f8; }
+    .menu-delete-list { display: flex; flex-direction: column; gap: 6px; max-height: 220px; overflow-y: auto; }
+    .menu-delete-list--tall { max-height: min(58vh, 620px); }
+    .menu-list-msg { color: var(--dk-slate); font-size: 13px; font-weight: 700; padding: 4px; }
+    .menu-list-msg--span { grid-column: 1 / -1; }
+    .menu-round-check-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1.5px solid var(--lt-slate);
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink);
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .menu-round-check-row input[type="checkbox"] { width: 18px; height: 18px; flex: 0 0 auto; accent-color: var(--red); cursor: pointer; }
+    .menu-delete-actions { display: flex; gap: 8px; margin-top: 12px; }
+    .menu-delete-confirm-btn {
+      flex: 1;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--red);
+      color: var(--white);
+      font-size: 13px;
+      font-weight: 800;
+      transition: transform .1s ease;
+    }
+    .menu-delete-cancel-btn {
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: #ffffff;
+      color: var(--ink);
+      border: 1.5px solid var(--lt-slate);
+      font-size: 13px;
+      font-weight: 800;
+      transition: transform .1s ease;
+    }
+    .menu-delete-cancel-btn--compact { min-height: 32px; padding: 4px 10px; font-size: 12px; }
+    .menu-delete-cancel-btn--full { width: 100%; margin-top: 8px; }
+    .history-header-controls { display: flex; align-items: center; gap: 8px; }
+    .history-empty-msg { margin: 0; color: var(--dk-slate); font-weight: 700; }
+    .history-round-btn {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      border-radius: 10px;
+      background: #ffffff;
+      color: var(--ink);
+      border: 1.5px solid var(--lt-slate);
+      font-size: 14px;
+      font-weight: 800;
+      text-align: left;
+      transition: transform .1s ease;
+    }
+    .history-round-btn:last-child { margin-bottom: 0; }
+    .menu-item-btn:active, .history-round-btn:active, .menu-delete-confirm-btn:active, .menu-delete-cancel-btn:active { transform: scale(.90); }
+
+    /* Scorecard & Jackwad Tables */
+    .scorecard-view { display: flex; flex-direction: column; gap: 12px; margin-top: 6px; }
+    .sc-card { background: var(--white); color: var(--ink); border-radius: 16px; padding: 14px 10px; }
+    .sc-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; padding: 0 2px; }
+    .sc-title { font-size: var(--sc-font-title); font-weight: 900; color: var(--red); margin: 0; }
+    .sc-subhint { font-size: 11px; font-weight: 700; color: var(--dk-slate); }
+
+    .sc-table-wrap, .jw-table-wrap {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      border: 1.5px solid var(--vry-lt-slate);
+      border-radius: 10px;
+    }
+    .sc-table {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      table-layout: fixed;
+      border-collapse: collapse;
+      font-size: var(--sc-font-table);
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+    }
+    .sc-table th, .sc-table td { vertical-align: middle; min-width: 0; padding: 3px 1px; line-height: 1.1; border: 0; overflow-wrap: anywhere; }
+    .sc-table thead tr.sc-group-row th { background: var(--red); color: var(--white); font-weight: 900; padding: 5px 2px; font-size: var(--sc-font-group); line-height: 1.15; }
+    .sc-table thead tr.sc-sub-row th { background: var(--darkred); color: rgba(255, 255, 255, .92); font-weight: 800; padding: 3px 2px; font-size: var(--sc-font-subhead); line-height: 1.05; letter-spacing: .4px; text-transform: uppercase; }
+
+    .sc-player-init { font-size: var(--sc-font-player-init); }
+    .sc-player-ch { font-size: var(--sc-font-player-ch); }
+    .sc-par-head-val { font-size: var(--sc-font-par-head); }
+    .sc-hcp-head-val { font-size: var(--sc-font-hcp-head); }
+    .sc-sub-par-val { font-size: var(--sc-font-sub-par); }
+    .sc-sub-hcp-val { font-size: var(--sc-font-sub-hcp); }
+    .sc-sub-score-val { font-size: var(--sc-font-sub-score); }
+    .sc-sub-putt-val { font-size: var(--sc-font-sub-putt); }
+    .sc-sub-sep { display: inline-block; margin: 0 2px; }
+    .sc-total-par-val { font-size: var(--sc-font-total-par); }
+    .sc-total-hcp-val { font-size: var(--sc-font-total-hcp); }
+    .sc-total-score-val { font-size: var(--sc-font-total-score); }
+    .sc-total-putt-val { font-size: var(--sc-font-total-putt); }
+
+    .sc-table th.sc-hole-col, .sc-table td.sc-hole-cell { width: var(--hole-width); font-weight: 900; color: var(--red); background: #f3f5f4; }
+    .sc-table td.sc-hole-cell { font-size: var(--sc-font-hole); }
+    .sc-table thead tr.sc-group-row th.sc-hole-col { background: var(--red); color: var(--white); font-size: var(--sc-font-hole-head); }
+    .sc-table th.sc-par-col, .sc-table td.sc-par-cell, .sc-table th.sc-hcp-col, .sc-table td.sc-hcp-cell {
+      font-weight: 800; color: var(--dk-slate); background: #f8f9f8; padding: 3px 1px; text-align: center; white-space: nowrap; overflow-wrap: normal;
+    }
+    .sc-table th.sc-par-col, .sc-table th.sc-hcp-col { background: var(--darkred); color: var(--white); }
+    .sc-table th.sc-par-col { width: var(--par-width); white-space: normal; line-height: 1.15; }
+    .sc-table th.sc-hcp-col { width: var(--hcp-width); }
+    .sc-table td.sc-par-cell { width: var(--par-width); font-size: var(--sc-font-par-cell); position: relative; overflow: visible; padding-right: 7px; }
+    .sc-table td.sc-hcp-cell { width: var(--hcp-width); font-size: var(--sc-font-hcp-cell); padding-left: 3px; }
+    .sc-table th.sc-player-group { white-space: nowrap; overflow-wrap: normal; }
+
+    .sc-table thead tr.sc-group-row th.sc-par3-col { width: var(--par3-width); font-size: var(--sc-font-par3-head); line-height: 1.15; }
+    .sc-table td.sc-par3-cell { width: var(--par3-width); font-size: var(--sc-font-par3); font-weight: 800; color: var(--ink); }
+    .sc-table td.sc-score-cell { position: relative; z-index: 2; font-size: var(--sc-font-score); font-weight: 900; white-space: nowrap; overflow-wrap: normal; }
+    .sc-table td.sc-putt-cell { position: relative; z-index: 1; color: var(--dk-slate); font-size: var(--sc-font-putt); font-weight: 800; white-space: nowrap; overflow-wrap: normal; }
+
+    .sc-table tbody tr:nth-child(even) td:not(.sc-hole-cell):not(.sc-balls-cell):not(.sc-par-cell):not(.sc-hcp-cell):not(.sc-sub-label):not(.sc-sub-par):not(.sc-sub-score):not(.sc-sub-putt):not(.sc-sub-par3):not(.jw-sub-cell):not(.jw-sub-label) {
+      background: #f9faf9;
+    }
+
+    .sc-table tbody tr.sc-subtotal-row td { background: #ecefeb; font-size: var(--sc-font-subtotal); font-weight: 900; padding: 7px 2px; line-height: 1.05; white-space: nowrap; overflow-wrap: normal; }
+    .sc-table tbody tr.sc-subtotal-row td.sc-sub-label { background: #dfe4e1; color: var(--red); font-size: var(--sc-font-sub-label); text-transform: uppercase; }
+    .sc-table tbody tr.sc-subtotal-row td.sc-sub-par { background: #e5e9e7; color: var(--ink); }
+    .sc-table tbody tr.sc-subtotal-row td.sc-sub-score { color: var(--ink); }
+    .sc-table tbody tr.sc-subtotal-row td.sc-sub-putt { color: var(--dk-slate); font-size: var(--sc-font-putt); }
+
+    .sc-table tfoot tr td { background: var(--red); color: var(--white); font-size: var(--sc-font-footer); font-weight: 900; padding: 8px 3px; white-space: nowrap; overflow-wrap: normal; }
+    .sc-table tfoot tr td.sc-total-label { font-size: var(--sc-font-total-label); }
+    .sc-table tfoot tr.sc-net-row td { background: #8f0000; padding: 7px 3px; }
+    .sc-table tfoot tr.sc-net-row td.sc-total-label { font-size: var(--sc-font-footer); }
+    .sc-table tfoot tr.sc-net-row td.sc-par-total { background: #780000; }
+
+    #scorecardView .sc-table:not(.jw-table) thead tr th { border-right: 0; border-left: 0; }
+    #scorecardView .sc-table:not(.jw-table) tbody tr:not(.sc-subtotal-row) td { border-bottom: 0.5px solid var(--vry-lt-slate); height: var(--sc-row-height); }
+    #scorecardView .sc-table:not(.jw-table) tbody tr:not(.sc-subtotal-row) td.sc-hole-cell,
+    #scorecardView .sc-table:not(.jw-table) tbody tr:not(.sc-subtotal-row) td.sc-hcp-cell,
+    #scorecardView .sc-table:not(.jw-table) tbody tr:not(.sc-subtotal-row) td.sc-putt-cell { border-right: 1.5px solid var(--lt-slate); }
+    #scorecardView .sc-table:not(.jw-table) tbody tr:not(.sc-subtotal-row) td.sc-par-cell::after {
+      content: "\00B7";
+      position: absolute;
+      top: 50%;
+      right: 0;
+      transform: translate(50%, -52%);
+      color: var(--dk-slate);
+      font-weight: 900;
+      pointer-events: none;
+    }
+    #scorecardView .sc-table:not(.jw-table) tbody tr.sc-subtotal-row td { border-top: 1.5px solid var(--lt-slate); border-bottom: 1.5px solid var(--lt-slate); }
+    #scorecardView .sc-table:not(.jw-table) tbody tr:last-child td { border-bottom: 0; }
+    #scorecardView .sc-table:not(.jw-table) tfoot tr td { border-top: 1.5px solid var(--vry-lt-slate); }
+
+    /* Jackwad Tables */
+    .jw-table { width: 100%; min-width: 0; table-layout: fixed; font-size: var(--sc-font-jw-table); }
+    .jw-table th, .jw-table td { min-width: 0; padding: 5px 1px; font-size: var(--sc-font-jw-table); overflow-wrap: anywhere; }
+    .jw-table th:nth-child(1), .jw-table td:nth-child(1) { width: 9%; }
+    .jw-table th:nth-child(n+2), .jw-table td:nth-child(n+2) { width: 15.16%; }
+    .jw-table td.jw-run { font-size: var(--sc-font-jw-score); font-weight: 800; color: var(--ink); }
+    .jw-table td.jw-won { font-size: var(--sc-font-jw-score); font-weight: 800; color: var(--red); }
+    .jw-table td.jw-stroke { font-weight: 700; color: var(--dk-slate); }
+    .jw-table tbody tr.jw-subtotal-row td.jw-sub-cell { background: #ecefeb; color: var(--ink); font-weight: 900; font-size: var(--sc-font-jw-subtotal); padding: 7px 6px; }
+    .jw-table tbody tr.jw-subtotal-row td.jw-sub-label { background: #dfe4e1; color: var(--red); font-weight: 900; font-size: var(--sc-font-jw-label); text-transform: uppercase; }
+    .jw-table tfoot tr.jw-grandtotal-row td { background: var(--red); color: var(--white); font-weight: 900; font-size: var(--sc-font-jw-footer); padding: 9px 4px; }
+    .jw-table tfoot tr.jw-grandtotal-row td.jw-gt-label { background: var(--darkred); font-size: var(--sc-font-jw-footer-label); white-space: nowrap; }
+
+    table.sc-table.jw-table thead th, table.sc-table.jw-table tbody td, table.sc-table.jw-table tfoot td,
+    table.sc-table.indv-jw-table thead th, table.sc-table.indv-jw-table tbody td, table.sc-table.indv-jw-table tfoot td {
+      border-left: 0 !important;
+      border-right: 0 !important;
+    }
+    table.sc-table.jw-table thead tr:last-child th, table.sc-table.indv-jw-table thead tr:last-child th { border-bottom: 1px solid var(--lt-slate) !important; }
+    table.sc-table.jw-table tbody tr:not(.jw-subtotal-row) td, table.sc-table.indv-jw-table tbody tr:not(.jw-subtotal-row) td { border-top: 0 !important; border-bottom: 1px solid var(--vry-lt-slate) !important; }
+    table.sc-table.jw-table tbody tr.jw-subtotal-row td, table.sc-table.indv-jw-table tbody tr.jw-subtotal-row td { border-top: 1px solid var(--lt-slate) !important; border-bottom: 1px solid var(--lt-slate) !important; }
+    table.sc-table.jw-table tbody:last-of-type tr:last-child td, table.sc-table.indv-jw-table tbody:last-of-type tr:last-child td { border-bottom: 0 !important; }
+    table.sc-table.jw-table tfoot tr td, table.sc-table.indv-jw-table tfoot tr td { border-top: 1px solid var(--lt-slate) !important; border-bottom: 0 !important; }
+
+    .jw-table-13-18 th:nth-child(1), .jw-table-13-18 td:nth-child(1) { width: 7%; }
+    .jw-table-13-18 th:nth-child(2), .jw-table-13-18 td:nth-child(2) { width: 7%; }
+    .jw-table-13-18 th:nth-child(3), .jw-table-13-18 td:nth-child(3) { width: 15.5%; }
+    .jw-table-13-18 th:nth-child(4), .jw-table-13-18 td:nth-child(4) { width: 14.5%; }
+    .jw-table-13-18 th:nth-child(5), .jw-table-13-18 td:nth-child(5) { width: 21.5%; }
+    .jw-table-13-18 th:nth-child(6), .jw-table-13-18 td:nth-child(6) { width: 14.5%; }
+    .jw-table-13-18 th:nth-child(7), .jw-table-13-18 td:nth-child(7) { width: 15.5%; }
+    .jw-table-13-18 thead tr.sc-group-row th.sc-hole-balls-head { background: var(--red); color: var(--white); font-weight: 900; font-size: var(--sc-font-hole-head); }
+    .jw-table-13-18 td.sc-hole-cell { position: relative; background: #f3f5f4; color: var(--red); font-size: var(--sc-font-hole); font-weight: 900; }
+    .jw-table-13-18 td.sc-balls-cell { background: #f3f5f4; color: var(--ink); font-size: 11px; font-weight: 800; }
+    .jw-table-13-18 thead tr.sc-group-row th.jw-team-name-split { padding: 5px 2px; background: var(--red); color: var(--white); }
+    .jw-team-name-split-inner { display: flex; align-items: center; width: 100%; }
+    .jw-team-name-split-inner span { flex: 1 1 50%; min-width: 0; text-align: center; }
+    .jw-table-13-18 thead tr.sc-sub-row th.jw-won-sub-head { background: var(--darkred); color: rgba(255, 255, 255, .92); font-size: var(--sc-font-subhead); font-weight: 800; letter-spacing: .4px; text-transform: uppercase; }
+    .jw-table-13-18 tbody tr.jw-subtotal-row td.jw-sub-won-spacer { background: #e5e9e7; position: relative; z-index: 2; }
+    .jw-table-13-18 tfoot tr.jw-grandtotal-row td.jw-gt-won-spacer { background: var(--red); position: relative; z-index: 2; }
+    .jw-table-13-18 tbody tr.jw-subtotal-row td.jw-sub-cell,
+    .jw-table-13-18 tfoot tr.jw-grandtotal-row td:not(.jw-gt-label):not(.jw-gt-won-spacer) { position: relative; overflow: visible; }
+    .jw-table-13-18 .jw-footer-spill-left,
+    .jw-table-13-18 .jw-footer-spill-right { display: block; position: relative; width: 135.8333%; white-space: nowrap; text-align: center; z-index: 3; }
+    .jw-table-13-18 .jw-footer-spill-right { margin-left: -35.8333%; }
+
+    .indv-jw-table th:nth-child(1), .indv-jw-table td:nth-child(1) { width: 9%; }
+    .indv-jw-table th:nth-child(n+2), .indv-jw-table td:nth-child(n+2) { width: 22.75%; }
+    .indv-jw-table tbody tr.jw-subtotal-row td.jw-sub-cell { font-size: 16px; padding: 7px 3px; }
+    .indv-jw-table tfoot tr.jw-grandtotal-row td.indv-gt-cell { font-size: 16px; padding: 8px 2px; }
+
+    #teamJackwadCard1Wrap .jw-table thead tr.sc-group-row th:nth-child(4),
+    #teamJackwadCard1Wrap .jw-table thead tr.sc-group-row th:nth-child(5),
+    #teamJackwadCard2Wrap .jw-table thead tr.sc-group-row th:nth-child(4),
+    #teamJackwadCard2Wrap .jw-table thead tr.sc-group-row th:nth-child(5) { font-size: 12px; color: var(--alabaster); white-space: nowrap; }
+
+    /* Score Marks */
+    .mark { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; font-weight: 800; line-height: 1; }
+    .mark.birdie, .mark.eagle { border: 1.5px solid var(--ink); border-radius: 50%; }
+    .mark.albatross { position: relative; color: var(--white); background: #17181a; border: 1.5px solid var(--white); border-radius: 50%; box-shadow: 0 0 0 1.5px #17181a; z-index: 1; }
+    .mark.eagle::after { content: ''; position: absolute; inset: 2px; border: 1px solid var(--ink); border-radius: 50%; }
+    .mark.albatross::after { content: ''; position: absolute; inset: 2px; border: 1.5px solid var(--ink); border-radius: 50%; pointer-events: none; z-index: -1; }
+    .mark.bogey, .mark.dbogey { border: 1.5px solid var(--ink); }
+    .mark.dbogey::after { content: ''; position: absolute; inset: 2px; border: 1px solid var(--ink); }
+    .mark.tbogey { position: relative; color: var(--white); background: var(--ink); border: 1.5px solid var(--white); box-shadow: 0 0 0 1.5px var(--ink); z-index: 1; }
+    .mark.tbogey::after { content: ''; position: absolute; inset: 2px; border: 1.5px solid var(--ink); pointer-events: none; z-index: -1; }
+    .sc-table td.sc-score-cell .mark.net-tbogey { color: var(--white) !important; background: transparent !important; border-color: transparent !important; box-shadow: none !important; }
+    .sc-table td.sc-score-cell .mark.tbogey.net-tbogey { color: var(--white) !important; background: var(--red) !important; border: 1.5px solid var(--white) !important; box-shadow: 0 0 0 1.5px var(--red) !important; }
+    .sc-table td.sc-score-cell .mark.tbogey.net-tbogey::after { border-color: var(--red) !important; }
+
+    /* Round Setup */
+    .setup-course-card { padding: 12px 12px 14px; }
+    .setup-course-label { display: block; margin-top: 8px; font-size: 11px; font-weight: 900; letter-spacing: .6px; }
+    .setup-course-select, .setup-date-input {
+      display: block; width: 100%; max-width: 100%; margin-top: 6px; padding: 9px 12px;
+      border: 1.5px solid rgba(255,255,255,.8); border-radius: 10px; background: #fff; color: var(--ink);
+      font-family: inherit; font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums;
+      text-align: center; text-align-last: center; outline: none;
+    }
+    .round-setup-view .players { gap: 8px; margin: 8px 0; }
+    .setup-player { padding: 8px; border-radius: 12px; }
+    .round-setup-view .player-name { font-size: 13px; min-height: 0; letter-spacing: .3px; }
+    .setup-initials, .setup-index, .setup-carry-select, .setup-tee-input {
+      display: block; width: 100%; min-width: 0; border: 1.5px solid #d9dfdb; border-radius: 8px;
+      background: #fff; color: var(--ink); text-align: center; text-align-last: center;
+      font-family: inherit; font-weight: 800; outline: none;
+    }
+    .setup-initials { margin-top: 5px; padding: 5px 4px; font-size: 18px; letter-spacing: .5px; text-transform: uppercase; }
+    .setup-index { padding: 4px; font-size: 16px; font-variant-numeric: tabular-nums; }
+    .setup-split-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0; }
+    .setup-split-card { margin: 0; padding: 10px; display: flex; flex-direction: column; justify-content: center; }
+    .setup-carry-select, .setup-tee-input { margin-top: 6px; padding: 7px 6px; font-size: 16px; font-variant-numeric: tabular-nums; }
+    .setup-initials:focus, .setup-index:focus, .setup-carry-select:focus, .setup-tee-input:focus, .setup-course-select:focus, .setup-date-input:focus {
+      border-color: var(--red); box-shadow: 0 0 0 2px rgba(208,0,0,.15);
+    }
+    .round-setup-view .putts-section { margin-top: 7px; padding-top: 6px; }
+    .round-setup-view .putts-label { font-size: 11px; margin-bottom: 3px; }
+    .setup-save-btn, .setup-return-btn { width: 100%; margin-top: 8px; min-height: 48px; }
+    #startNewRoundBtn, #saveAndReturnSetupBtn { transform: none !important; transition: background .15s ease, opacity .15s ease; }
+    .setup-ref-card { margin-top: 8px; padding: 8px; }
+    .setup-ref-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-top: 6px; }
+    .setup-ref-chip { appearance: none; background: #fff; border: 1.5px solid #d9dfdb; border-radius: 10px; padding: 6px 2px; text-align: center; cursor: pointer; touch-action: manipulation; }
+    .setup-ref-chip:active { transform: scale(.90); border-color: var(--red); background: #fff5f5; }
+    .setup-ref-init { font-size: 15px; font-weight: 900; color: var(--red); line-height: 1.15; }
+    .setup-ref-idx { font-size: 13px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; margin-top: 2px; }
+
+    /* Modals & Share Dialog */
+    .custom-modal-backdrop {
+      position: fixed; inset: 0; z-index: 10000; background: rgba(7, 13, 10, 0.78);
+      display: flex; align-items: center; justify-content: center; padding: 18px;
+      opacity: 0; pointer-events: none; transition: opacity .16s ease;
+    }
+    .custom-modal-backdrop.visible { opacity: 1; pointer-events: auto; }
+    .custom-modal-card { width: 100%; max-width: 360px; background: var(--alabaster); color: var(--ink); border-radius: 18px; padding: 18px 16px 16px; box-shadow: 0 14px 34px rgba(0, 0, 0, .55); border: 1.5px solid rgba(255, 255, 255, .3); }
+    .custom-modal-title { margin: 0 0 8px; font-size: 18px; font-weight: 900; color: var(--red); letter-spacing: .3px; }
+    .custom-modal-body { margin: 0 0 16px; font-size: 14px; font-weight: 600; line-height: 1.45; color: var(--ink); }
+    .custom-modal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .custom-modal-btn { flex: 1; min-height: 46px; padding: 10px 12px; border-radius: 12px; font-size: 14px; font-weight: 800; transition: transform .1s ease; }
+    .custom-modal-btn:active { transform: scale(.90); }
+    .custom-modal-btn.cancel { grid-column: 1 / -1; grid-row: 2; background: #e4e8e6; color: var(--ink); }
+    .custom-modal-btn.confirm { background: var(--red); color: var(--white); }
+    .custom-modal-btn.clear { background: #fff1f0; color: #a32020; border: 1px solid #d9a3a0; }
+    .custom-modal-btn[hidden] { display: none !important; }
+
+    .live-share-backdrop { position: fixed; inset: 0; z-index: 1200; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(0, 0, 0, .68); }
+    .live-share-backdrop[hidden], .live-share-details[hidden], .live-share-create[hidden], #liveShareCloseActions[hidden] { display: none !important; }
+    .live-share-card { width: min(100%, 430px); max-height: calc(100dvh - 32px); overflow: auto; padding: 20px; border-radius: 18px; background: #fff; color: var(--ink); box-shadow: 0 18px 60px rgba(0, 0, 0, .28); text-align: center; }
+    .live-share-title { margin: 0 0 6px; color: var(--red); font-size: 21px; font-weight: 900; }
+    .live-share-message { margin: 0 0 14px; color: var(--dk-slate); font-size: 13px; font-weight: 700; line-height: 1.4; }
+    .live-share-url { width: 100%; min-height: 42px; padding: 9px 10px; border: 1.5px solid var(--lt-slate); border-radius: 9px; background: #f7f8f8; color: var(--ink); font-size: 12px; font-weight: 700; }
+    .live-share-qr { display: flex; justify-content: center; align-items: center; min-height: 190px; margin: 12px auto; padding: 8px; }
+    .live-share-qr img, .live-share-qr canvas { max-width: 180px; max-height: 180px; }
+    .live-share-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 12px; }
+    .live-share-action { min-height: 44px; padding: 9px 12px; border: 0; border-radius: 10px; background: var(--red); color: #fff; font: inherit; font-size: 13px; font-weight: 900; }
+    .live-share-action.secondary { background: #e7ebea; color: var(--ink); }
+    .live-share-action.danger { grid-column: 1 / -1; background: #fff0ef; color: #a32020; border: 1px solid #d9a3a0; }
+
+    /* Stats Page */
+    .stats-page { display: none; flex-direction: column; gap: 12px; margin-top: 6px; padding: 0; }
+    .stats-stack { display: flex; flex-direction: column; gap: 12px; }
+    .stats-hero-card { background: var(--red); color: var(--white); border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 16px; padding: 14px 12px 12px; }
+    .stats-hero-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .stats-hero-title { margin: 0; font-size: 20px; font-weight: 900; letter-spacing: 0.2px; line-height: 1.1; }
+    .stats-sub { margin: 3px 0 0; font-size: 11.5px; font-weight: 700; opacity: 0.88; }
+    .stats-refresh-btn { appearance: none; background: rgba(255, 255, 255, 0.16); color: var(--white); border: 1.5px solid rgba(255, 255, 255, 0.55); border-radius: 999px; padding: 5px 11px; font-size: 11.5px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+    .stats-filters { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-top: 12px; background: rgba(0, 0, 0, 0.2); padding: 4px; border-radius: 12px; }
+    .stats-page .chip { appearance: none; border: 0; background: transparent; color: rgba(255, 255, 255, 0.9); padding: 7px 4px; border-radius: 9px; cursor: pointer; font-size: 12px; font-weight: 800; letter-spacing: 0.3px; text-align: center; }
+    .stats-page .chip.active { background: var(--white); color: var(--red); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18); }
+    .stats-section-card { background: var(--white); color: var(--ink); border-radius: 16px; padding: 13px 12px; }
+    .stats-card-title { margin: 0 0 10px; font-size: 14px; font-weight: 900; color: var(--red); text-transform: uppercase; letter-spacing: 0.5px; display: flex; align-items: center; justify-content: space-between; }
+    .stats-kpi-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .stats-kpi-grid-2--spaced { margin-bottom: 8px; }
+    .stats-kpi-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .stats-tile { background: var(--alabaster); border: 1px solid #e3e7e4; border-radius: 12px; padding: 10px 8px; text-align: center; }
+    .stats-tile.highlight { background: #fff5f5; border-color: rgba(208, 0, 0, 0.2); }
+    .stats-tile-label { display: block; font-size: 10px; font-weight: 800; color: var(--dk-slate); text-transform: uppercase; letter-spacing: 0.45px; margin-bottom: 3px; }
+    .stats-tile-val { display: block; font-size: 21px; font-weight: 900; color: var(--ink); line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .stats-tile.highlight .stats-tile-val { color: var(--red); }
+    .stats-finish-head { display: grid; grid-template-columns: 38px 1fr 1fr; gap: 10px; padding: 0 2px 6px; font-size: 10px; font-weight: 800; color: var(--dk-slate); text-transform: uppercase; letter-spacing: 0.4px; border-bottom: 1.5px solid #e6eae7; }
+    .stats-finish-row { display: grid; grid-template-columns: 38px 1fr 1fr; gap: 10px; align-items: center; padding: 9px 2px; border-bottom: 1px solid #eef1ef; font-variant-numeric: tabular-nums; }
+    .stats-finish-row:last-child { border-bottom: 0; padding-bottom: 2px; }
+    .stats-place-label { font-size: 13px; font-weight: 900; color: var(--red); }
+    .stats-bar-col { display: flex; flex-direction: column; gap: 4px; }
+    .stats-bar-meta { display: flex; justify-content: space-between; font-size: 12px; font-weight: 800; color: var(--ink); }
+    .stats-bar-track { width: 100%; height: 7px; background: #e9edea; border-radius: 999px; overflow: hidden; }
+    .stats-bar-fill { height: 100%; background: var(--red); border-radius: 999px; transition: width .28s ease; }
+    .stats-bar-fill.net { background: var(--dk-slate); }
+    .stats-jw-table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+    .stats-jw-table th { padding: 6px 4px; font-size: 10px; font-weight: 800; color: var(--dk-slate); text-transform: uppercase; letter-spacing: 0.4px; border-bottom: 1.5px solid #e6eae7; text-align: center; }
+    .stats-jw-table th:first-child, .stats-jw-table td:first-child { text-align: left; }
+    .stats-jw-table td { padding: 9px 4px; border-bottom: 1px solid #eef1ef; font-weight: 800; color: var(--ink); text-align: center; }
+    .stats-jw-table tr:last-child td { border-bottom: 0; }
+    .stats-jw-table td.stats-jw-year { color: var(--red); font-weight: 900; }
+    .stats-jw-total { font-weight: 700; border-bottom: 2px solid #cbd5e1; }
+
+    /* Greenie & Pot */
+    .greenie-card { background: var(--d22-greenie-bg); border: 1.5px solid var(--d22-pos); border-radius: 14px; padding: 10px 14px; margin: 14px 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .greenie-label { color: var(--d22-pos); font-size: var(--entry-font-greenie-label); font-weight: 800; letter-spacing: .4px; text-transform: uppercase; }
+    .greenie-select { min-width: 110px; padding: 7px 12px; border: 1.5px solid var(--lt-slate); border-radius: 10px; background: var(--white); color: var(--ink); font-family: inherit; font-size: var(--entry-font-greenie-select); font-weight: 800; text-align: center; text-align-last: center; cursor: pointer; }
+    .sc-d22-stack, .sc-putt-stack { display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.05; }
+    .d22-pts { font-size: var(--sc-font-d22-pts); font-weight: 800; min-height: 10px; }
+    .d22-pts.pos { color: var(--d22-pos); }
+    .d22-pts.neg { color: var(--d22-neg); }
+    .d22-escrow { font-size: var(--sc-font-d22-escrow); font-weight: 800; color: var(--d22-escrow); min-height: 10px; }
+    .putt-dot { font-size: var(--sc-font-putt-dot); line-height: 0.9; min-height: 9px; color: var(--ink); font-weight: 900; }
+    .sc-table th.sc-pot-col, .sc-table td.sc-pot-cell { width: var(--pot-width); font-weight: 900; color: var(--red); background: #f3f5f4; border-left: 1px solid var(--lt-slate); text-align: center; font-size: var(--sc-font-pot); }
+    .sc-table thead tr.sc-group-row th.sc-pot-col { background: var(--red); color: var(--white); font-size: var(--sc-font-pot-head); border-left: 1px solid rgba(255, 255, 255, 0.25); }
+    .pot-greenie-g { color: var(--d22-pos); font-weight: 900; }
+    .sc-table td.dirty22-greenie, .sc-table td.sc-pot-cell.dirty22-greenie { background: var(--d22-greenie-bg) !important; }
+    .sc-table td.dirty22-greenie-nopar, .sc-table td.sc-pot-cell.dirty22-greenie-nopar { background: var(--d22-greenie-nopar-bg) !important; }
+
+    @media (max-width: 420px) {
+      :root { --sc-font-total-label: 12px; }
+      body { padding: 6px 6px 68px; }
+      .app { width: 100%; }
+      .logo-wheel-wrap { width: 225px; height: 225px; }
+      .home-title { font-size: 24px; }
+      .card-toggle-btn, .footer-gps-btn { padding: 6px 2px; font-size: 9.5px; line-height: 1.15; letter-spacing: 0; }
+      .sc-card { padding: 9px 5px; border-radius: 12px; }
+      .sc-header { gap: 5px; margin-bottom: 7px; }
+      .sc-title { font-size: 17px; }
+      .sc-table th, .sc-table td { padding: 3.5px 0; line-height: 1.15; }
+      .jw-table-13-18 td.sc-balls-cell { font-size: 10px; }
+      .sc-table td.sc-score-cell { padding-top: 4px; padding-bottom: 4px; }
+      .sc-table tbody tr.sc-subtotal-row td.sc-sub-score { letter-spacing: -0.02em; font-size: 0.92em; }
+      .sc-table thead tr.sc-group-row th { padding: 4px 1px; font-size: var(--sc-font-group); }
+      .sc-table thead tr.sc-sub-row th { padding: 2.5px 0; font-size: var(--sc-font-subhead); letter-spacing: 0; }
+      .sc-table .mark { width: 22px; height: 22px; font-size: var(--sc-font-mark); font-weight: 900; }
+      .sc-table tbody tr.sc-subtotal-row td { padding: 6px 0; line-height: 1.1; }
+      .sc-table tfoot tr td { padding: 6px 0; font-size: var(--sc-font-footer); }
+      .jw-table td.jw-run, .jw-table td.jw-won { font-size: var(--sc-font-jw-score); font-weight: 800; }
+      .jw-table tbody tr.jw-subtotal-row td.jw-sub-cell { padding: 6px 2px; font-size: var(--sc-font-jw-subtotal); }
+      .jw-table tfoot tr.jw-grandtotal-row td.jw-gt-label { font-size: var(--sc-font-jw-footer-label); white-space: nowrap; padding-left: 0; padding-right: 0; }
+      .indv-jw-table tbody tr.jw-subtotal-row td.jw-sub-cell, .indv-jw-table tfoot tr.jw-grandtotal-row td.indv-gt-cell { font-size: 16px; padding: 6px 1px; }
+    }
+
+    @media (max-width: 360px) {
+      .hole-card { padding-top: 52px; }
+      .players { gap: 8px; }
+      .player { padding: 9px 7px; }
+      .controls { padding: 0; }
+      .putts-section .controls { padding: 0 2px; }
+      .score-btn { width: 44px; }
+      .putt-btn { width: 36px; }
+      .sc-table .mark { width: 22px; height: 22px; font-size: 16px; font-weight: 900; }
+    }
+  </style>
+</head>
+<body>
+  <div id="nextHoleOverlay" class="next-hole-overlay" aria-hidden="true">
+    <div class="logo-wheel-wrap">
+      <img id="overlayLogoOuterImg" class="logo-layer-outer" alt="" aria-hidden="true">
+      <img id="overlayLogoInnerImg" class="logo-layer-inner" alt="Roal Golf">
+    </div>
+    <div class="next-hole-overlay-title" id="nextHoleOverlayTitle">Hole 2</div>
+    <div class="next-hole-overlay-sub" id="nextHoleOverlaySub">Scores Submitted</div>
+  </div>
+
+  <div id="customConfirmModal" class="custom-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="customConfirmTitle" aria-hidden="true">
+    <div class="custom-modal-card">
+      <h3 class="custom-modal-title" id="customConfirmTitle">Overwrite Active Round?</h3>
+      <p class="custom-modal-body" id="customConfirmBody"></p>
+      <div class="custom-modal-actions">
+        <button type="button" class="custom-modal-btn cancel" id="customConfirmCancelBtn">Cancel</button>
+        <button type="button" class="custom-modal-btn clear" id="customConfirmClearBtn" hidden>Clear &amp; Start New</button>
+        <button type="button" class="custom-modal-btn confirm" id="customConfirmOkBtn">Continue</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="liveShareModal" class="live-share-backdrop" role="dialog" aria-modal="true" aria-labelledby="liveShareTitle" hidden>
+    <section class="live-share-card">
+      <h3 class="live-share-title" id="liveShareTitle">Share Live Scorecard</h3>
+      <p class="live-share-message" id="liveShareMessage">Create a link that lets anyone watch this round. Viewers cannot edit scores.</p>
+      <button type="button" class="live-share-action live-share-create" id="createLiveShareBtn" onclick="createLiveShareLink()">Create Share Link</button>
+      <div class="live-share-details" id="liveShareDetails" hidden>
+        <input class="live-share-url" id="liveShareUrl" type="text" readonly aria-label="Live scorecard link">
+        <div class="live-share-qr" id="liveShareQr" aria-label="QR code for live scorecard"></div>
+        <div class="live-share-actions">
+          <button type="button" class="live-share-action" onclick="copyLiveShareLink()">Copy Link</button>
+          <button type="button" class="live-share-action secondary" onclick="closeLiveShareDialog()">Done</button>
+          <button type="button" class="live-share-action danger" onclick="stopLiveScorecardSharing()">Stop Sharing</button>
+        </div>
+      </div>
+      <div class="live-share-actions" id="liveShareCloseActions">
+        <button type="button" class="live-share-action secondary" onclick="closeLiveShareDialog()">Close</button>
+      </div>
+    </section>
+  </div>
+
+  <main class="app">
+    <div id="homeView" class="home-view" aria-label="Home">
+      <div class="home-hero">
+        <div class="logo-wheel-wrap" aria-label="Roal Golf Logo">
+          <img id="logoOuterImg" class="logo-layer-outer" alt="" aria-hidden="true">
+          <img id="logoInnerImg" class="logo-layer-inner" alt="Roal Golf">
+        </div>
+        <h1 class="home-title">Golf Scorecard</h1>
+        <p class="home-subtitle">&amp; Game Tracker</p>
+      </div>
+
+      <div class="home-actions">
+        <button type="button" class="home-btn primary" onclick="handlePlayGolfFromHome()">
+          <svg width="18" height="22" viewBox="0 0 18 22" fill="none" aria-hidden="true">
+            <circle cx="9" cy="7.5" r="6.5" fill="#ffffff"/>
+            <path d="M6.5 15.5 H11.5 L9 21 Z" fill="#ffffff"/>
+          </svg>
+          <span>Play Golf</span>
+        </button>
+
+        <button type="button" class="home-btn secondary" onclick="handleReviewRoundsFromHome()">
+          <svg width="18" height="20" viewBox="0 0 18 20" fill="none" aria-hidden="true">
+            <rect x="2" y="1.5" width="14" height="17" rx="2.5" stroke="#17221c" stroke-width="2"/>
+            <line x1="5.5" y1="6.5" x2="12.5" y2="6.5" stroke="#17221c" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="5.5" y1="10" x2="12.5" y2="10" stroke="#17221c" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="5.5" y1="13.5" x2="10" y2="13.5" stroke="#17221c" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span>Review History</span>
+        </button>
+      </div>
+
+      <div class="home-footer-tag">Ready to Tee Off</div>
+    </div>
+
+    <div class="topbar hidden">
+      <div class="topbar-actions">
+        <button type="button" class="card-toggle-btn" id="scorecardToggleBtn" aria-expanded="false" aria-controls="scorecardView" onclick="toggleSubView('scorecard')">Score<br>Card</button>
+        <button type="button" class="card-toggle-btn" id="indvJackwadToggleBtn" aria-expanded="false" aria-controls="indvJackwadView" onclick="toggleSubView('indvJackwad')">Indv.<br>Jackwad</button>
+        <button type="button" class="card-toggle-btn" id="teamJackwadToggleBtn" aria-expanded="false" aria-controls="teamJackwadView" onclick="toggleSubView('teamJackwad')">Team<br>Jackwad</button>
+        <button type="button" class="card-toggle-btn" id="menuToggleBtn" aria-expanded="true" aria-controls="menuView" onclick="handleMenuTopBtn()">Back to<br>Menu</button>
+      </div>
+    </div>
+
+    <div id="menuView" class="menu-view hidden" aria-label="App Menu">
+      <section class="menu-card">
+        <div class="sc-header menu-header"><h2 class="sc-title" id="menuTitle">Menu</h2></div>
+        <div id="normalMenuOptions">
+          <button type="button" class="menu-item-btn" onclick="showRoundSetup()"><span>Round Setup</span><span>›</span></button>
+          <button type="button" class="menu-item-btn" onclick="showHome()"><span>Home Screen</span><span>›</span></button>
+          <button type="button" class="menu-item-btn" onclick="openLiveShareDialog()"><span>Live View</span><span>›</span></button>
+          <button type="button" class="menu-item-btn" onclick="showRoundHistory()"><span>Round History</span><span>›</span></button>
+          <button type="button" class="menu-item-btn" onclick="showStatsPage()"><span>Stats</span><span>›</span></button>
+          <button type="button" class="menu-item-btn danger" id="deleteClearMenuBtn" onclick="handleDeleteAndClearFromMenu()"><span id="deleteClearMenuLabel">Clear Scorecard</span><span>›</span></button>
+        </div>
+        <div id="historyMenuOptions" class="hidden">
+          <button type="button" class="menu-item-btn" onclick="showRoundSetup()"><span>Round Setup</span><span>›</span></button>
+          <button type="button" class="menu-item-btn" onclick="showRoundHistory()"><span>Round History</span><span>›</span></button>
+          <button type="button" class="menu-item-btn" onclick="loadHistoryRoundToActiveScorecard()"><span>Load to Active Scorecard</span><span>›</span></button>
+          <button type="button" class="menu-item-btn" onclick="exitHistoryAndSave()"><span>Exit History &amp; Save Edits</span><span>›</span></button>
+          <button type="button" class="menu-item-btn" onclick="exitHistoryWithoutSaving()"><span>Exit History Without Saving</span><span>›</span></button>
+          <button type="button" class="menu-item-btn" onclick="showDeletePastRounds()"><span>Delete Past Rounds</span><span>›</span></button>
+        </div>
+      </section>
+    </div>
+
+    <div id="deletePastRoundsView" class="scorecard-view hidden" aria-label="Delete Past Rounds">
+      <section class="sc-card">
+        <div class="sc-header">
+          <h2 class="sc-title">Delete Past Rounds</h2>
+          <span class="sc-subhint">Select one or more rounds</span>
+        </div>
+        <div id="menuDeleteRoundsList" class="menu-delete-list menu-delete-list--tall">Loading past rounds…</div>
+        <div class="menu-delete-actions">
+          <button type="button" class="menu-delete-confirm-btn" id="confirmDeleteSelectedRoundsBtn" onclick="handleDeleteSelectedRounds()">Delete Selected</button>
+          <button type="button" class="menu-delete-cancel-btn" id="refreshMenuDeleteRoundsBtn" onclick="refreshMenuDeleteRoundsList(this)">Refresh</button>
+        </div>
+        <button type="button" class="menu-delete-cancel-btn menu-delete-cancel-btn--full" onclick="backToHistoryMenu()">Back to Menu</button>
+      </section>
+    </div>
+
+    <div id="historyView" class="scorecard-view hidden" aria-label="Round History">
+      <section class="sc-card">
+        <div class="sc-header">
+          <h2 class="sc-title">Round History</h2>
+          <div class="history-header-controls">
+            <span class="sc-subhint">Tap a date to load into Scorecard</span>
+            <button type="button" id="refreshHistoryBtn" class="menu-delete-cancel-btn menu-delete-cancel-btn--compact" onclick="refreshRoundHistory(this)">Refresh</button>
+          </div>
+        </div>
+        <div id="historyListWrap">Loading past rounds…</div>
+      </section>
+    </div>
+
+    <section id="statsView" class="stats-page" aria-label="ROAL Stats">
+      <div class="stats-hero-card">
+        <div class="stats-hero-top">
+          <div>
+            <h2 class="stats-hero-title">ROAL Stats</h2>
+            <p id="statsMeta" class="stats-sub">Loading across 18-hole rounds…</p>
+          </div>
+          <button type="button" class="stats-refresh-btn" onclick="loadStatsPage(currentStatsFilter, true)">Refresh</button>
+        </div>
+        <div class="stats-filters" role="group" aria-label="Player filter">
+          <button type="button" class="chip active" data-player="ALL">ALL</button>
+          <button type="button" class="chip" data-player="RR">RR</button>
+          <button type="button" class="chip" data-player="CB">CB</button>
+          <button type="button" class="chip" data-player="MF">MF</button>
+          <button type="button" class="chip" data-player="PC">PC</button>
+        </div>
+      </div>
+
+      <div id="statsAllOnly" class="stats-stack">
+        <div class="stats-section-card">
+          <h3 class="stats-card-title">Par 3 Q's — All Players</h3>
+          <table class="stats-jw-table">
+            <thead><tr><th>Player</th><th>Total</th><th>Round Avg</th></tr></thead>
+            <tbody id="allPar3QPlayerRows"></tbody>
+          </table>
+        </div>
+
+        <div class="stats-section-card">
+          <h3 class="stats-card-title">Top 5 Par 3 Q's Wins</h3>
+          <table class="stats-jw-table">
+            <thead><tr><th>Rank</th><th>Player</th><th>Date</th><th>Amount</th></tr></thead>
+            <tbody id="top5QRows"></tbody>
+          </table>
+        </div>
+
+        <div class="stats-section-card">
+          <h3 class="stats-card-title">Jackwad Team Wins by Year</h3>
+          <table class="stats-jw-table">
+            <thead><tr><th>Year</th><th>RR &amp; CB</th><th>MF &amp; PC</th><th>Ties</th></tr></thead>
+            <tbody id="jwYearRows"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="statsPlayerOnly" class="stats-stack">
+        <div class="stats-section-card">
+          <h3 class="stats-card-title">Scoring Averages</h3>
+          <div class="stats-kpi-grid-2">
+            <div class="stats-tile highlight"><span class="stats-tile-label">Total Gross</span><strong class="stats-tile-val" id="avgGross">—</strong></div>
+            <div class="stats-tile highlight"><span class="stats-tile-label">Net Avg</span><strong class="stats-tile-val" id="avgNet">—</strong></div>
+            <div class="stats-tile"><span class="stats-tile-label">Front 9</span><strong class="stats-tile-val" id="avgF9">—</strong></div>
+            <div class="stats-tile"><span class="stats-tile-label">Back 9</span><strong class="stats-tile-val" id="avgB9">—</strong></div>
+          </div>
+        </div>
+
+        <div class="stats-section-card">
+          <h3 class="stats-card-title">By Par</h3>
+          <div class="stats-kpi-grid-3">
+            <div class="stats-tile"><span class="stats-tile-label">Par 3 Avg</span><strong class="stats-tile-val" id="avgPar3">—</strong></div>
+            <div class="stats-tile"><span class="stats-tile-label">Par 4 Avg</span><strong class="stats-tile-val" id="avgPar4">—</strong></div>
+            <div class="stats-tile"><span class="stats-tile-label">Par 5 Avg</span><strong class="stats-tile-val" id="avgPar5">—</strong></div>
+          </div>
+        </div>
+
+        <div class="stats-section-card">
+          <h3 class="stats-card-title">Putting Stats</h3>
+          <div class="stats-kpi-grid-2 stats-kpi-grid-2--spaced">
+            <div class="stats-tile highlight"><span class="stats-tile-label">Putts / Round</span><strong class="stats-tile-val" id="puttPerRound">—</strong></div>
+            <div class="stats-tile highlight"><span class="stats-tile-label">GIR Putts</span><strong class="stats-tile-val" id="puttGir">—</strong></div>
+          </div>
+          <div class="stats-kpi-grid-3">
+            <div class="stats-tile"><span class="stats-tile-label">Par 3 Putts</span><strong class="stats-tile-val" id="puttPar3">—</strong></div>
+            <div class="stats-tile"><span class="stats-tile-label">Par 4 Putts</span><strong class="stats-tile-val" id="puttPar4">—</strong></div>
+            <div class="stats-tile"><span class="stats-tile-label">Par 5 Putts</span><strong class="stats-tile-val" id="puttPar5">—</strong></div>
+          </div>
+        </div>
+
+        <div class="stats-section-card">
+          <h3 class="stats-card-title">Handicap Index</h3>
+          <div class="stats-kpi-grid-3">
+            <div class="stats-tile"><span class="stats-tile-label">Average</span><strong class="stats-tile-val" id="idxAvg">—</strong></div>
+            <div class="stats-tile"><span class="stats-tile-label">High</span><strong class="stats-tile-val" id="idxHigh">—</strong></div>
+            <div class="stats-tile"><span class="stats-tile-label">Low</span><strong class="stats-tile-val" id="idxLow">—</strong></div>
+          </div>
+        </div>
+
+        <div class="stats-section-card">
+          <h3 class="stats-card-title">Finish Percentages</h3>
+          <div class="stats-finish-head"><div>Place</div><div>Gross %</div><div>Net %</div></div>
+          <div id="finishRows"></div>
+        </div>
+      </div>
+    </section>
+
+    <div id="entryView" class="entry-view hidden">
+      <section class="hole-card" aria-label="Current hole">
+        <div class="timer-box" aria-label="Elapsed time since tee time">
+          <span class="timer-display hidden" id="timerDisplay">—</span>
+        </div>
+        <div class="hole-picker">
+          <label for="holePicker">Jump to hole</label>
+          <select id="holePicker" aria-label="Jump to hole" onchange="selectHole(this.value)"></select>
+        </div>
+        <div><span class="history-badge" id="entryHistoryBadge">Past Round</span></div>
+        <div class="hole-label" id="holeCardCourseLabel">CURRENT HOLE</div>
+        <div class="hole-number" id="holeNumber">—</div>
+        <div class="hole-meta">
+          <div class="meta-item"><span class="meta-label">Par</span><span class="meta-value" id="parValue">—</span></div>
+          <div class="meta-item"><span class="meta-label">Handicap</span><span class="meta-value" id="handicapValue">—</span></div>
+        </div>
+      </section>
+      <section class="players" id="players" aria-label="Player scores">
+        <div class="player">Loading players…</div>
+      </section>
+      <div id="greenieEntryCard" class="greenie-card hidden" aria-label="Greenie winner">
+        <label class="greenie-label" for="greenieWinnerSelect">Greenie Winner</label>
+        <select id="greenieWinnerSelect" class="greenie-select" onchange="handleGreenieChange(this.value)">
+          <option value="">—</option>
+        </select>
+      </div>
+      <nav class="navigation" aria-label="Hole navigation">
+        <button class="nav-btn" id="previousButton" onclick="moveHole(-1)">‹ Previous</button>
+        <button class="nav-btn next" id="nextButton" onclick="moveHole(1)">Next ›</button>
+      </nav>
+      <div class="round-actions hidden" id="roundActionsBar" aria-label="Round completion actions">
+        <button type="button" class="nav-btn round-action-btn primary" id="roundActionLeftBtn" onclick="handleRoundActionLeft()">Save 9 Hole Round</button>
+        <button type="button" class="nav-btn round-action-btn" id="roundActionRightBtn" onclick="handleRoundActionRight()">Playing 18 Today</button>
+      </div>
+    </div>
+
+    <div id="roundSetupView" class="round-setup-view hidden" aria-label="Round Setup">
+      <section class="hole-card setup-course-card">
+        <div class="hole-label">ROUND SETUP</div>
+        <label class="setup-course-label" for="setupCourse">COURSE</label>
+        <select id="setupCourse" class="setup-course-select" aria-label="Choose course">
+          <option value="">Loading courses…</option>
+        </select>
+        <label class="setup-course-label" for="setupRoundDate">ROUND DATE</label>
+        <input type="date" id="setupRoundDate" class="setup-date-input" aria-label="Round date">
+      </section>
+      <section class="player setup-player setup-ref-card" aria-label="Player index reference">
+        <div class="player-name">PLAYER INDEX REFERENCE</div>
+        <div class="setup-ref-grid" id="setupPlayerRefGrid">
+          <div class="setup-ref-chip"><div class="setup-ref-init">—</div><div class="setup-ref-idx">—</div></div>
+        </div>
+      </section>
+      <section class="players setup-players" id="setupPlayers" aria-label="Player initials and indexes">
+        <article class="player setup-player">
+          <div class="player-name">PLAYER 1</div>
+          <input type="text" class="setup-initials" maxlength="4" placeholder="P1" aria-label="Player 1 initials">
+          <div class="putts-section"><div class="putts-label">Index</div><input type="text" inputmode="decimal" class="setup-index" placeholder="0.0" aria-label="Player 1 index"></div>
+        </article>
+        <article class="player setup-player">
+          <div class="player-name">PLAYER 2</div>
+          <input type="text" class="setup-initials" maxlength="4" placeholder="P2" aria-label="Player 2 initials">
+          <div class="putts-section"><div class="putts-label">Index</div><input type="text" inputmode="decimal" class="setup-index" placeholder="0.0" aria-label="Player 2 index"></div>
+        </article>
+        <article class="player setup-player">
+          <div class="player-name">PLAYER 3</div>
+          <input type="text" class="setup-initials" maxlength="4" placeholder="P3" aria-label="Player 3 initials">
+          <div class="putts-section"><div class="putts-label">Index</div><input type="text" inputmode="decimal" class="setup-index" placeholder="0.0" aria-label="Player 3 index"></div>
+        </article>
+        <article class="player setup-player">
+          <div class="player-name">PLAYER 4</div>
+          <input type="text" class="setup-initials" maxlength="4" placeholder="P4" aria-label="Player 4 initials">
+          <div class="putts-section"><div class="putts-label">Index</div><input type="text" inputmode="decimal" class="setup-index" placeholder="0.0" aria-label="Player 4 index"></div>
+        </article>
+      </section>
+      <div class="setup-split-row">
+        <section class="player setup-player setup-split-card" aria-label="Carry over quarters">
+          <label class="player-name" for="carryOverQuarters">CARRY OVER QTRS</label>
+          <select id="carryOverQuarters" class="setup-carry-select" aria-label="Carry over quarters"></select>
+        </section>
+        <section class="player setup-player setup-split-card" aria-label="Tee time">
+          <label class="player-name" for="setupTeeTime">TEE TIME</label>
+          <input type="time" id="setupTeeTime" class="setup-tee-input" aria-label="Tee time">
+        </section>
+      </div>
+      <button type="button" class="nav-btn next setup-save-btn" id="startNewRoundBtn" onclick="startNewRoundFromSetup()">Start New Round</button>
+      <button type="button" class="nav-btn setup-return-btn" id="saveAndReturnSetupBtn" onclick="saveSetupAndReturnToScoreEntry()">Save &amp; Return</button>
+    </div>
+
+    <div id="scorecardView" class="scorecard-view hidden" aria-label="Scorecard">
+      <section class="sc-card">
+        <div class="sc-header"><h2 class="sc-title" id="scorecardTitle">Scorecard</h2><span class="history-badge" id="scHistoryBadge">Past Round</span></div>
+        <div class="sc-table-wrap" id="scorecardFrontWrap"></div>
+      </section>
+      <section class="sc-card"><div class="sc-table-wrap" id="scorecardBackWrap"></div></section>
+    </div>
+
+    <div id="teamJackwadView" class="scorecard-view hidden" aria-label="Team Jackwad">
+      <section class="sc-card"><div class="sc-header"><h2 class="sc-title">Team Jackwad</h2><span class="history-badge">Past Round</span></div><div class="sc-table-wrap" id="teamJackwadCard1Wrap"></div></section>
+      <section class="sc-card"><div class="sc-table-wrap" id="teamJackwadCard2Wrap"></div></section>
+      <section class="sc-card"><div class="sc-table-wrap" id="teamJackwadCard3Wrap"></div></section>
+    </div>
+
+    <div id="indvJackwadView" class="scorecard-view hidden" aria-label="Indv. Jackwad">
+      <section class="sc-card"><div class="sc-header"><h2 class="sc-title">Indv. Jackwad</h2><span class="history-badge">Past Round</span></div><div class="sc-table-wrap" id="indvJackwadCard1Wrap"></div></section>
+      <section class="sc-card"><div class="sc-table-wrap" id="indvJackwadCard2Wrap"></div></section>
+      <section class="sc-card"><div class="sc-table-wrap" id="indvJackwadCard3Wrap"></div></section>
+    </div>
+
+    <div class="status" id="status" role="status" aria-live="polite"></div>
+
+    <div class="app-footer-row">
+      <div class="app-footer-meta">
+        <div id="liveUsersBadge" class="live-users-badge" aria-live="polite"></div>
+        <div id="appVersionTag" class="hint version-tag">Version <?= APP_VERSION ?></div>
+      </div>
+      <a href="https://roalgolf.github.io/GPS/GPS.html" class="footer-gps-btn" aria-label="Open GPS Map" onclick="openGpsWithTransition(event, this.href)">GPS<br>Map</a>
+    </div>
+  </main>
+
+  <script>
+    const ROAL_LOGO_SRC = 'https://lh3.googleusercontent.com/d/1VeKB9lYCD431TV5rr0sctG2pYYXua96Y';
+    const ACTIVE_APP_VERSION = '<?= APP_VERSION ?>';
+    const SCORECARD_CACHE_KEY = 'sfd_scorecard_offline_v5';
+    const ROUND_SETUP_CACHE_KEY = 'sfd_round_setup_cache_v1';
+    const ROUND_HISTORY_CACHE_KEY = 'roal_round_history_cache_v1';
+    const SAVE_RETRY_DELAY_MS = 15000;
+    const VISIBILITY_SYNC_COOLDOWN_MS = 5000;
+
+    let nextHoleSplashTimer = null;
+    let presenceInterval = null;
+    let currentHole = 1;
+    let currentCourseName = '';
+    let currentRoundDate = '';
+    let currentTeeTime = '';
+    let loadedArchiveSheetName = '';
+    let activeView = 'home';
+    let allHolesData = null;
+    let draftByHole = {};
+    let greenieOptions = [];
+    let courseHandicaps = ['', '', '', ''];
+    let nineTotals = { front: ['', '', '', ''], back: ['', '', '', ''] };
+    let netTotals = ['', '', '', ''];
+    let dirty22Totals = { front: ['', '', '', ''], back: ['', '', '', ''], total: ['', '', '', ''] };
+    let jackwadTotals = { team1: '', team2: '' };
+    let pendingByHole = {};
+    let saveInFlight = false;
+    let inFlightBatch = null;
+    let saveTimer = null;
+    let retryTimer = null;
+    let cachedRoundsList = null;
+    let roundSetupLoaded = false;
+    let roundSetupLoading = false;
+    let roundSetupLoadTimer = null;
+    let nextSetupSlotIndex = 0;
+    let confirmDeleteClearMenu = false;
+    let confirmDeleteClearMenuTimer = null;
+    let menuDeleteRoundsOpen = false;
+    let historyMenuMode = false;
+    let menuDeleteRoundsLoading = false;
+    let confirmSelectedRoundsDelete = false;
+    let confirmSelectedRoundsTimer = null;
+    let holesPlayedCount = 0;
+    let dismissed9HolePrompt = false;
+    let confirmRoundActionMode = null;
+    let confirmRoundActionTimer = null;
+    let sheetSyncInFlight = false;
+    let lastSheetSyncAt = 0;
+    let currentStatsFilter = 'RR';
+    let cachedStatsBundle = null;
+
+    const CLIENT_SESSION_ID = (function() {
+      let id = sessionStorage.getItem('sfd_session_id');
+      if (!id) {
+        id = 'u_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+        sessionStorage.setItem('sfd_session_id', id);
+      }
+      return id;
+    })();
+
+    function escapeHtml(value) {
+      return String(value ?? '').replace(/[&<>"']/g, ch => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[ch]));
+    }
+
+    function renderVersionTag(backendVersion) {
+      const el = document.getElementById('appVersionTag');
+      if (!el) return;
+      const ver = backendVersion || ACTIVE_APP_VERSION;
+      el.textContent = ver ? `Version ${ver}` : '';
+    }
+
+    function initHolePickerOptions() {
+      const picker = document.getElementById('holePicker');
+      if (!picker || picker.options.length === 18) return;
+      const frag = document.createDocumentFragment();
+      for (let h = 1; h <= 18; h++) {
+        const opt = document.createElement('option');
+        opt.value = String(h);
+        opt.textContent = `Hole ${h}`;
+        frag.appendChild(opt);
+      }
+      picker.replaceChildren(frag);
+    }
+
+    function sendPresenceHeartbeat() {
+      if (!navigator.onLine) return;
+      google.script.run
+        .withSuccessHandler(count => {
+          const badge = document.getElementById('liveUsersBadge');
+          if (badge && Number.isFinite(count)) {
+            badge.textContent = count === 1 ? '1 Golfer Online' : `${count} Golfers Online`;
+          }
+        })
+        .heartbeatPresence(CLIENT_SESSION_ID);
+    }
+
+    function startPresenceHeartbeat() {
+      if (presenceInterval) clearInterval(presenceInterval);
+      sendPresenceHeartbeat();
+      presenceInterval = setInterval(sendPresenceHeartbeat, 25000);
+    }
+
+    function showCustomConfirm(title, message, confirmLabel, onConfirm, onCancel) {
+      const modal = document.getElementById('customConfirmModal');
+      const titleEl = document.getElementById('customConfirmTitle');
+      const bodyEl = document.getElementById('customConfirmBody');
+      const okBtn = document.getElementById('customConfirmOkBtn');
+      const cancelBtn = document.getElementById('customConfirmCancelBtn');
+      const clearBtn = document.getElementById('customConfirmClearBtn');
+
+      if (clearBtn) { clearBtn.hidden = true; clearBtn.onclick = null; }
+      if (!modal || !titleEl || !bodyEl || !okBtn || !cancelBtn) {
+        if (confirm(message) && typeof onConfirm === 'function') onConfirm();
+        else if (typeof onCancel === 'function') onCancel();
+        return;
+      }
+
+      titleEl.textContent = title || 'Confirm Action';
+      bodyEl.textContent = message || '';
+      okBtn.textContent = confirmLabel || 'Continue';
+
+      const closeModal = () => {
+        modal.classList.remove('visible');
+        modal.setAttribute('aria-hidden', 'true');
+        okBtn.onclick = null;
+        cancelBtn.onclick = null;
+        modal.onclick = null;
+      };
+
+      okBtn.onclick = () => { closeModal(); if (typeof onConfirm === 'function') onConfirm(); };
+      cancelBtn.onclick = () => { closeModal(); if (typeof onCancel === 'function') onCancel(); };
+      modal.onclick = e => { if (e.target === modal) { closeModal(); if (typeof onCancel === 'function') onCancel(); } };
+      modal.classList.add('visible');
+      modal.setAttribute('aria-hidden', 'false');
+    }
+
+    function showNewRoundChoice(message, onSave, onClear, onCancel) {
+      const modal = document.getElementById('customConfirmModal');
+      const titleEl = document.getElementById('customConfirmTitle');
+      const bodyEl = document.getElementById('customConfirmBody');
+      const saveBtn = document.getElementById('customConfirmOkBtn');
+      const cancelBtn = document.getElementById('customConfirmCancelBtn');
+      const clearBtn = document.getElementById('customConfirmClearBtn');
+
+      if (!modal || !titleEl || !bodyEl || !saveBtn || !cancelBtn || !clearBtn) {
+        const save = confirm(message + '\n\nOK = Save current round. Cancel = Clear without saving.');
+        if (save && typeof onSave === 'function') onSave();
+        else if (typeof onClear === 'function') onClear();
+        return;
+      }
+
+      titleEl.textContent = 'Start New Round?';
+      bodyEl.textContent = message;
+      saveBtn.textContent = 'Save & Start New';
+      clearBtn.textContent = 'Clear & Start New';
+      clearBtn.hidden = false;
+
+      const closeModal = () => {
+        modal.classList.remove('visible');
+        modal.setAttribute('aria-hidden', 'true');
+        saveBtn.onclick = null;
+        clearBtn.onclick = null;
+        cancelBtn.onclick = null;
+        modal.onclick = null;
+      };
+
+      saveBtn.onclick = () => { closeModal(); if (typeof onSave === 'function') onSave(); };
+      clearBtn.onclick = () => { closeModal(); if (typeof onClear === 'function') onClear(); };
+      cancelBtn.onclick = () => { closeModal(); if (typeof onCancel === 'function') onCancel(); };
+      modal.onclick = e => { if (e.target === modal) { closeModal(); if (typeof onCancel === 'function') onCancel(); } };
+      modal.classList.add('visible');
+      modal.setAttribute('aria-hidden', 'false');
+    }
+
+    function initHomeLogo() {
+      ['logoOuterImg', 'logoInnerImg', 'overlayLogoOuterImg', 'overlayLogoInnerImg'].forEach(id => {
+        const img = document.getElementById(id);
+        if (img) img.src = ROAL_LOGO_SRC;
+      });
+    }
+
+    function showNextHoleTransition(titleText, subText, onDone) {
+      const overlay = document.getElementById('nextHoleOverlay');
+      const titleEl = document.getElementById('nextHoleOverlayTitle');
+      const subEl = document.getElementById('nextHoleOverlaySub');
+      if (!overlay) { if (typeof onDone === 'function') onDone(); return; }
+      if (nextHoleSplashTimer) clearTimeout(nextHoleSplashTimer);
+      if (titleEl) titleEl.textContent = titleText || '';
+      if (subEl) subEl.textContent = subText || 'Scores Submitted';
+      overlay.classList.add('visible');
+      overlay.setAttribute('aria-hidden', 'false');
+      nextHoleSplashTimer = setTimeout(() => {
+        nextHoleSplashTimer = null;
+        overlay.classList.remove('visible');
+        overlay.setAttribute('aria-hidden', 'true');
+        if (typeof onDone === 'function') onDone();
+      }, 1200);
+    }
+
+    function readCachedRoundsList_() {
+      if (Array.isArray(cachedRoundsList)) return cachedRoundsList;
+      try {
+        const raw = sessionStorage.getItem(ROUND_HISTORY_CACHE_KEY);
+        const parsed = raw ? JSON.parse(raw) : null;
+        if (Array.isArray(parsed)) { cachedRoundsList = parsed; return parsed; }
+      } catch {}
+      return null;
+    }
+
+    function writeCachedRoundsList_(rounds) {
+      cachedRoundsList = Array.isArray(rounds) ? rounds : [];
+      try { sessionStorage.setItem(ROUND_HISTORY_CACHE_KEY, JSON.stringify(cachedRoundsList)); } catch {}
+    }
+
+    function clearCachedRoundsList_() {
+      cachedRoundsList = null;
+      try { sessionStorage.removeItem(ROUND_HISTORY_CACHE_KEY); } catch {}
+    }
+
+    function updateHistoryThemeForView_() {
+      const historyViews = ['entry', 'roundSetup', 'scorecard', 'teamJackwad', 'indvJackwad'];
+      document.body.classList.toggle('history-mode', Boolean(loadedArchiveSheetName && historyViews.includes(activeView)));
+    }
+
+    function syncRoundSetupHistoryButtons_() {
+      const hideBottomButtons = Boolean(historyMenuMode && loadedArchiveSheetName);
+      document.getElementById('startNewRoundBtn')?.classList.toggle('hidden', hideBottomButtons);
+      document.getElementById('saveAndReturnSetupBtn')?.classList.toggle('hidden', hideBottomButtons);
+    }
+
+    function setHistoryMode(archiveName) {
+      loadedArchiveSheetName = String(archiveName || '').trim();
+      updateHistoryThemeForView_();
+      syncRoundSetupHistoryButtons_();
+      const badgeText = loadedArchiveSheetName ? 'Past Round · ' + loadedArchiveSheetName : 'Past Round';
+      const entryBadge = document.getElementById('entryHistoryBadge');
+      const scBadge = document.getElementById('scHistoryBadge');
+      if (entryBadge) entryBadge.textContent = badgeText;
+      if (scBadge) scBadge.textContent = badgeText;
+      updateTeeTimeTimerUI();
+    }
+
+    function isPlayer4Par_(holeObj) {
+      const targetHole = holeObj || (allHolesData && allHolesData[1]);
+      const p4 = targetHole && Array.isArray(targetHole.players) ? targetHole.players[3] : null;
+      const p4Init = String(p4?.initials ?? '').trim().toUpperCase();
+      const p4Name = String(p4?.name ?? '').trim().toUpperCase();
+      return p4Init === 'PAR' || p4Name === 'PAR';
+    }
+
+    function isPlayerSlotBlank_(playerObj, pIdx) {
+      if (!playerObj) return true;
+      if (String(playerObj.initials ?? '').trim() !== '') return false;
+      const rawName = String(playerObj.name ?? '').trim();
+      if (!rawName) return true;
+      return rawName.toLowerCase() === 'player ' + ((Number.isInteger(pIdx) ? pIdx : 0) + 1);
+    }
+
+    function getTopBarVisibilityConfig_() {
+      const setupInitInputs = Array.from(document.querySelectorAll('.setup-initials'));
+      const setupIdxInputs = Array.from(document.querySelectorAll('.setup-index'));
+      const hole1Players = allHolesData && allHolesData[1] && Array.isArray(allHolesData[1].players) ? allHolesData[1].players : null;
+      let activePlayerCount = 0;
+      let p4IsPar = false;
+
+      if (hole1Players && hole1Players.length) {
+        p4IsPar = isPlayer4Par_(allHolesData[1]);
+        for (let i = 0; i < 4; i++) {
+          if (i === 3 && p4IsPar) continue;
+          const hasSetupIndex = setupIdxInputs[i] && String(setupIdxInputs[i].value || '').trim() !== '';
+          if (!isPlayerSlotBlank_(hole1Players[i], i) || hasSetupIndex) activePlayerCount++;
+        }
+      } else if (setupInitInputs.length === 4) {
+        p4IsPar = String(setupInitInputs[3].value || '').trim().toUpperCase() === 'PAR';
+        for (let i = 0; i < 4; i++) {
+          if (i === 3 && p4IsPar) continue;
+          if (String(setupInitInputs[i].value || '').trim() !== '' || String(setupIdxInputs[i]?.value || '').trim() !== '') activePlayerCount++;
+        }
+      }
+
+      return {
+        showScorecard: true,
+        showIndvJackwad: activePlayerCount >= 3 || p4IsPar,
+        showTeamJackwad: activePlayerCount >= 4 && !p4IsPar
+      };
+    }
+
+    function applyParHandicap_() {
+      if (isPlayer4Par_() && Array.isArray(courseHandicaps)) courseHandicaps[3] = 0;
+    }
+
+    function syncSetupPlayer4ParIndex_() {
+      const initInputs = document.querySelectorAll('.setup-initials');
+      const idxInputs = document.querySelectorAll('.setup-index');
+      if (initInputs[3] && idxInputs[3] && initInputs[3].value.trim().toUpperCase() === 'PAR') {
+        idxInputs[3].value = '0';
+      }
+    }
+
+    function formatFallbackMmDdYy_() {
+      const now = new Date();
+      return `${String(now.getMonth() + 1).padStart(2, '0')}/${String(now.getDate()).padStart(2, '0')}/${String(now.getFullYear()).slice(-2)}`;
+    }
+
+    function parseMmDdYyToIsoDate_(mmddyy) {
+      const match = /^(\d{2})\/(\d{2})\/(\d{2})$/.exec(String(mmddyy || '').trim());
+      if (!match) return '';
+      const fullYear = Number(match[3]) >= 70 ? 1900 + Number(match[3]) : 2000 + Number(match[3]);
+      return `${fullYear}-${match[1]}-${match[2]}`;
+    }
+
+    function formatIsoDateToMmDdYy_(isoStr) {
+      const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(isoStr || '').trim());
+      return match ? `${match[2]}/${match[3]}/${match[1].slice(-2)}` : '';
+    }
+
+    function updateScorecardTitle() {
+      const el = document.getElementById('scorecardTitle');
+      if (!el) return;
+      const datePart = currentRoundDate || formatFallbackMmDdYy_();
+      el.textContent = (currentCourseName ? `${currentCourseName} · ` : 'Scorecard · ') + datePart;
+    }
+
+    function updateCourseLabel(courseName) {
+      if (typeof courseName === 'string' && courseName.trim()) currentCourseName = courseName.trim();
+      const el = document.getElementById('holeCardCourseLabel');
+      if (el) el.textContent = currentCourseName || 'CURRENT HOLE';
+      updateScorecardTitle();
+    }
+
+    function countLocalSubmittedHoles() {
+      if (!allHolesData) return 0;
+      let count = 0;
+      for (let h = 1; h <= 18; h++) if (isHoleSubmitted(h)) count++;
+      return count;
+    }
+
+    function getEffectiveHolesPlayed() {
+      const localCount = countLocalSubmittedHoles();
+      if (hasPendingChanges()) return localCount;
+      return Number.isFinite(holesPlayedCount) && holesPlayedCount > 0 ? holesPlayedCount : localCount;
+    }
+
+    function resetDeleteClearMenuConfirm() {
+      confirmDeleteClearMenu = false;
+      if (confirmDeleteClearMenuTimer) { clearTimeout(confirmDeleteClearMenuTimer); confirmDeleteClearMenuTimer = null; }
+      const btn = document.getElementById('deleteClearMenuBtn');
+      const label = document.getElementById('deleteClearMenuLabel');
+      if (btn) btn.disabled = false;
+      if (label) label.textContent = 'Clear Scorecard';
+    }
+
+    function resetSelectedRoundsConfirm() {
+      confirmSelectedRoundsDelete = false;
+      if (confirmSelectedRoundsTimer) { clearTimeout(confirmSelectedRoundsTimer); confirmSelectedRoundsTimer = null; }
+      const btn = document.getElementById('confirmDeleteSelectedRoundsBtn');
+      if (btn) { btn.disabled = false; btn.textContent = 'Delete Selected'; }
+    }
+
+    function closeMenuDeleteRoundsPanel() {
+      menuDeleteRoundsOpen = false;
+      resetSelectedRoundsConfirm();
+    }
+
+    function showDeletePastRounds() {
+      if (!navigator.onLine) { setStatus('A connection is required to load past rounds.', true); return; }
+      closeMenuDeleteRoundsPanel();
+      activeView = 'deletePastRounds';
+      hideAllViews_();
+      document.getElementById('deletePastRoundsView').classList.remove('hidden');
+      updateTopBarButtons();
+      menuDeleteRoundsOpen = true;
+      const listEl = document.getElementById('menuDeleteRoundsList');
+      if (listEl) listEl.innerHTML = '<div class="menu-list-msg">Loading past rounds…</div>';
+      loadMenuDeleteRoundsList();
+    }
+
+    function backToHistoryMenu() {
+      closeMenuDeleteRoundsPanel();
+      showMenu();
+    }
+
+    function loadHistoryRoundToActiveScorecard() {
+      const sourceArchive = String(loadedArchiveSheetName || '').trim();
+      if (!sourceArchive) { setStatus('No archived round is currently loaded.', true); return; }
+
+      const promoteToActive = () => {
+        setHistoryMode('');
+        historyMenuMode = false;
+        closeMenuDeleteRoundsPanel();
+        resetDeleteClearMenuConfirm();
+        saveLocalState();
+        updateTopBarButtons();
+        updateRoundActionButtons();
+        returnToScoreEntry();
+        setStatus('Loaded "' + sourceArchive + '" into Active Scorecard');
+      };
+
+      if (hasPendingChanges() && navigator.onLine) {
+        setStatus('Syncing edits before loading into Active Scorecard…');
+        const holeKeys = Object.keys(pendingByHole).filter(h => Array.isArray(pendingByHole[h]) && pendingByHole[h].length > 0);
+        let idx = 0;
+        const flushNext = () => {
+          if (idx >= holeKeys.length) { promoteToActive(); return; }
+          const hKey = holeKeys[idx++];
+          const batch = pendingByHole[hKey];
+          google.script.run
+            .withSuccessHandler(() => { delete pendingByHole[hKey]; flushNext(); })
+            .withFailureHandler(err => setStatus('Could not sync edits: ' + (err?.message || err), true))
+            .saveScorecardChanges(Number(hKey), batch);
+        };
+        flushNext();
+        return;
+      }
+      promoteToActive();
+    }
+
+    function exitHistoryAndSave() {
+      if (!navigator.onLine) { setStatus('A connection is required to save and exit Round History.', true); return; }
+      const archiveName = String(loadedArchiveSheetName || '').trim();
+      executeSaveOrClearRound(false, null, null, 'Saving history changes & clearing scorecard…', 'home', archiveName);
+      historyMenuMode = false;
+    }
+
+    function exitHistoryWithoutSaving() {
+      if (!navigator.onLine) { setStatus('A connection is required to clear the scorecard.', true); return; }
+      executeSaveOrClearRound(true, null, null, 'Clearing scorecard without saving history edits…', 'home', '');
+      historyMenuMode = false;
+    }
+
+    function loadMenuDeleteRoundsList() {
+      const listEl = document.getElementById('menuDeleteRoundsList');
+      if (!listEl || menuDeleteRoundsLoading) return;
+      menuDeleteRoundsLoading = true;
+      const cached = readCachedRoundsList_();
+      if (cached) renderMenuDeleteRoundsList(cached);
+      else listEl.innerHTML = '<div class="menu-list-msg">Loading past rounds…</div>';
+
+      google.script.run
+        .withSuccessHandler(rounds => {
+          menuDeleteRoundsLoading = false;
+          writeCachedRoundsList_(rounds);
+          if (menuDeleteRoundsOpen) renderMenuDeleteRoundsList(rounds);
+        })
+        .withFailureHandler(err => {
+          menuDeleteRoundsLoading = false;
+          if (!cached) setStatus('Could not load past rounds: ' + (err?.message || err), true);
+        })
+        .getArchivedRoundsList();
+    }
+
+    function refreshMenuDeleteRoundsList(clickedBtn) {
+      if (!navigator.onLine) { setStatus('A connection is required to refresh past rounds.', true); return; }
+      clearCachedRoundsList_();
+      resetSelectedRoundsConfirm();
+      if (clickedBtn) { clickedBtn.disabled = true; clickedBtn.textContent = 'Refreshing…'; }
+      const listEl = document.getElementById('menuDeleteRoundsList');
+      if (listEl) listEl.innerHTML = '<div class="menu-list-msg">Refreshing past rounds…</div>';
+      setStatus('Refreshing past rounds list…');
+
+      google.script.run
+        .withSuccessHandler(rounds => {
+          if (clickedBtn) { clickedBtn.disabled = false; clickedBtn.textContent = 'Refresh'; }
+          writeCachedRoundsList_(rounds);
+          if (menuDeleteRoundsOpen) renderMenuDeleteRoundsList(rounds);
+          setStatus('Past rounds list refreshed');
+        })
+        .withFailureHandler(err => {
+          if (clickedBtn) { clickedBtn.disabled = false; clickedBtn.textContent = 'Refresh'; }
+          setStatus('Could not refresh past rounds: ' + (err?.message || err), true);
+        })
+        .getArchivedRoundsList(true);
+    }
+
+    function renderMenuDeleteRoundsList(rounds) {
+      const listEl = document.getElementById('menuDeleteRoundsList');
+      if (!listEl) return;
+      resetSelectedRoundsConfirm();
+      listEl.replaceChildren();
+      if (!Array.isArray(rounds) || rounds.length === 0) {
+        listEl.innerHTML = '<div class="menu-list-msg">No archived round tabs found.</div>';
+        return;
+      }
+      rounds.forEach(item => {
+        const label = document.createElement('label');
+        label.className = 'menu-round-check-row';
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.className = 'menu-round-checkbox';
+        checkbox.value = item.sheetName;
+        checkbox.onchange = () => resetSelectedRoundsConfirm();
+        const parts = [item.dateStamp];
+        if (item.copySuffix > 1) parts.push('#' + item.copySuffix);
+        if (item.course) parts.push(item.course);
+        if (item.playersLabel) parts.push(item.playersLabel);
+        if (item.holesPlayed) parts.push(item.holesPlayed + ' holes');
+        const textSpan = document.createElement('span');
+        textSpan.textContent = parts.join(' · ') + ' (' + item.sheetName + ')';
+        label.append(checkbox, textSpan);
+        listEl.appendChild(label);
+      });
+    }
+
+    function getSelectedMenuRoundNames_() {
+      return Array.from(document.querySelectorAll('.menu-round-checkbox:checked')).map(cb => String(cb.value || '').trim()).filter(Boolean);
+    }
+
+    function handleDeleteSelectedRounds() {
+      if (!navigator.onLine) { setStatus('A connection is required to delete past rounds.', true); return; }
+      const selected = getSelectedMenuRoundNames_();
+      if (!selected.length) { setStatus('Check at least one past round tab to delete.', true); return; }
+      const btn = document.getElementById('confirmDeleteSelectedRoundsBtn');
+      if (!confirmSelectedRoundsDelete) {
+        confirmSelectedRoundsDelete = true;
+        if (btn) btn.textContent = 'Tap Again (' + selected.length + ')';
+        setStatus('Tap again to permanently delete ' + selected.length + ' selected round tab(s).');
+        confirmSelectedRoundsTimer = setTimeout(resetSelectedRoundsConfirm, 5000);
+        return;
+      }
+      resetSelectedRoundsConfirm();
+      if (btn) { btn.disabled = true; btn.textContent = 'Deleting…'; }
+      setStatus('Deleting selected round tab(s)…');
+      google.script.run
+        .withSuccessHandler(result => {
+          if (btn) btn.disabled = false;
+          const deletedList = Array.isArray(result?.deleted) ? result.deleted : selected;
+          if (loadedArchiveSheetName && deletedList.includes(loadedArchiveSheetName)) { setHistoryMode(''); saveLocalState(); }
+          const updatedRounds = result?.rounds || [];
+          writeCachedRoundsList_(updatedRounds);
+          renderMenuDeleteRoundsList(updatedRounds);
+          setStatus('Deleted ' + deletedList.length + ' round tab(s)');
+        })
+        .withFailureHandler(err => {
+          if (btn) { btn.disabled = false; btn.textContent = 'Delete Selected'; }
+          setStatus('Could not delete rounds: ' + (err?.message || err), true);
+        })
+        .deleteArchivedRounds(selected);
+    }
+
+    function resetRoundActionConfirm() {
+      confirmRoundActionMode = null;
+      if (confirmRoundActionTimer) { clearTimeout(confirmRoundActionTimer); confirmRoundActionTimer = null; }
+      const leftBtn = document.getElementById('roundActionLeftBtn');
+      const rightBtn = document.getElementById('roundActionRightBtn');
+      const played = getEffectiveHolesPlayed();
+      const isEditingArchive = Boolean(loadedArchiveSheetName);
+      if (leftBtn) {
+        leftBtn.disabled = false;
+        leftBtn.textContent = isEditingArchive
+          ? (played === 9 ? 'Update 9 Hole Round' : 'Update Changes')
+          : (played === 9 ? 'Save 9 Hole Round' : 'Save Round & Clear Scorecard');
+      }
+      if (rightBtn) {
+        rightBtn.disabled = false;
+        rightBtn.textContent = played === 9 ? 'Playing 18 Today' : 'Clear Scorecard';
+      }
+    }
+
+    function updateRoundActionButtons() {
+      const bar = document.getElementById('roundActionsBar');
+      const leftBtn = document.getElementById('roundActionLeftBtn');
+      const rightBtn = document.getElementById('roundActionRightBtn');
+      if (!bar || !leftBtn || !rightBtn) return;
+      const played = getEffectiveHolesPlayed();
+      if (played < 9) dismissed9HolePrompt = false;
+      const show9 = Boolean(allHolesData) && activeView === 'entry' && played === 9 && !dismissed9HolePrompt;
+      const show18 = Boolean(allHolesData) && activeView === 'entry' && played === 18;
+      bar.classList.toggle('hidden', !(show9 || show18));
+      if (!(show9 || show18)) { resetRoundActionConfirm(); return; }
+      if (!confirmRoundActionMode) {
+        const isEditingArchive = Boolean(loadedArchiveSheetName);
+        if (show9) {
+          leftBtn.textContent = isEditingArchive ? 'Update 9 Hole Round' : 'Save 9 Hole Round';
+          rightBtn.textContent = 'Playing 18 Today';
+        } else {
+          leftBtn.textContent = isEditingArchive ? 'Update Changes' : 'Save Round & Clear Scorecard';
+          rightBtn.textContent = 'Clear Scorecard';
+        }
+      }
+    }
+
+    function handleRoundActionLeft() {
+      if (!navigator.onLine) { setStatus('A connection is required to save and clear the scorecard.', true); return; }
+      const played = getEffectiveHolesPlayed();
+      const isNine = played === 9;
+      const targetMode = isNine ? 'save9' : 'save18';
+      const leftBtn = document.getElementById('roundActionLeftBtn');
+      const rightBtn = document.getElementById('roundActionRightBtn');
+      const targetArchiveName = loadedArchiveSheetName;
+
+      if (confirmRoundActionMode !== targetMode) {
+        resetRoundActionConfirm();
+        confirmRoundActionMode = targetMode;
+        if (leftBtn) {
+          leftBtn.textContent = targetArchiveName
+            ? 'Tap Again to Update "' + targetArchiveName + '"'
+            : (isNine ? 'Tap Again to Save 9 Holes & Clear' : 'Tap Again to Save & Clear');
+        }
+        setStatus(targetArchiveName ? 'Tap again to update "' + targetArchiveName + '" and clear the scorecard.' : 'Tap again to save this round to a new tab and clear the scorecard.');
+        confirmRoundActionTimer = setTimeout(resetRoundActionConfirm, 5000);
+        return;
+      }
+      resetRoundActionConfirm();
+      executeSaveOrClearRound(false, leftBtn, rightBtn, targetArchiveName ? 'Updating "' + targetArchiveName + '" & clearing scorecard…' : (isNine ? 'Saving 9-hole round…' : 'Saving & clearing round…'), null, targetArchiveName);
+    }
+
+    function handleRoundActionRight() {
+      const played = getEffectiveHolesPlayed();
+      if (played === 9) {
+        dismissed9HolePrompt = true;
+        resetRoundActionConfirm();
+        saveLocalState();
+        updateRoundActionButtons();
+        setStatus('Continuing to 18 holes');
+        return;
+      }
+      if (!navigator.onLine) { setStatus('A connection is required to clear the scorecard.', true); return; }
+      const leftBtn = document.getElementById('roundActionLeftBtn');
+      const rightBtn = document.getElementById('roundActionRightBtn');
+      if (confirmRoundActionMode !== 'delete18') {
+        resetRoundActionConfirm();
+        confirmRoundActionMode = 'delete18';
+        if (rightBtn) rightBtn.textContent = 'Tap Again to Clear Scorecard';
+        setStatus('Tap again to clear the scorecard WITHOUT saving changes.');
+        confirmRoundActionTimer = setTimeout(resetRoundActionConfirm, 5000);
+        return;
+      }
+      resetRoundActionConfirm();
+      executeSaveOrClearRound(true, leftBtn, rightBtn, 'Clearing scorecard…');
+    }
+
+    function handleDeleteAndClearFromMenu() {
+      if (!navigator.onLine) { setStatus('A connection is required to clear the scorecard.', true); return; }
+      const runClear = () => {
+        const btn = document.getElementById('deleteClearMenuBtn');
+        resetDeleteClearMenuConfirm();
+        executeSaveOrClearRound(true, btn, btn, 'Clearing scorecard…', 'roundSetup');
+      };
+      const activeHoles = getEffectiveHolesPlayed();
+      if (activeHoles > 0 || hasPendingChanges()) {
+        const holeLabel = activeHoles === 1 ? '1 hole' : `${activeHoles} holes`;
+        showCustomConfirm('Clear Active Scorecard?', `There are currently ${holeLabel} played on the active scorecard. Clearing it will permanently erase those scores without saving.`, 'Clear Scorecard', runClear, () => setStatus('Clear cancelled — current scores kept'));
+        return;
+      }
+      runClear();
+    }
+
+    function executeSaveOrClearRound(skipArchive, leftBtn, rightBtn, busyMessage, successView, targetArchiveName) {
+      if (saveTimer) { clearTimeout(saveTimer); saveTimer = null; }
+      if (retryTimer) { clearTimeout(retryTimer); retryTimer = null; }
+      if (leftBtn) leftBtn.disabled = true;
+      if (rightBtn) rightBtn.disabled = true;
+      if (skipArchive && rightBtn?.id === 'roundActionRightBtn') rightBtn.textContent = 'Clearing Scorecard…';
+      else if (!skipArchive && leftBtn?.id === 'roundActionLeftBtn') leftBtn.textContent = targetArchiveName ? 'Updating & Clearing…' : 'Saving & Clearing…';
+      setStatus(busyMessage);
+
+      const cleanTargetArchive = String(targetArchiveName || '').trim();
+      if (!skipArchive && activeView === 'entry' && allHolesData?.[currentHole]) {
+        const holeData = allHolesData[currentHole];
+        const holeDraft = ensureHoleDraft(currentHole);
+        holeData.players?.forEach((player, idx) => {
+          const pIndex = Number.isInteger(player.index) ? player.index : idx;
+          const playerDraft = holeDraft?.[pIndex];
+          if (!playerDraft) return;
+          if (player.score !== Number(playerDraft.score)) { player.score = Number(playerDraft.score); queuePendingChange(currentHole, 'score', pIndex, player.score); }
+          if (player.putts !== Number(playerDraft.putts)) { player.putts = Number(playerDraft.putts); queuePendingChange(currentHole, 'putts', pIndex, player.putts); }
+        });
+        saveLocalState();
+      }
+
+      const runReset = () => {
+        pendingByHole = {}; inFlightBatch = null; saveInFlight = false;
+        google.script.run
+          .withSuccessHandler(payload => {
+            if (leftBtn) leftBtn.disabled = false;
+            if (rightBtn) rightBtn.disabled = false;
+            if (!skipArchive) clearCachedRoundsList_();
+            allHolesData = payload.holes;
+            draftByHole = {};
+            if (Array.isArray(payload.courseHandicaps)) courseHandicaps = payload.courseHandicaps;
+            applyParHandicap_();
+            nineTotals = payload.nineTotals || { front: ['', '', '', ''], back: ['', '', '', ''] };
+            netTotals = payload.netTotals || ['', '', '', ''];
+            jackwadTotals = payload.jackwadTotals || { team1: '', team2: '' };
+            if (payload.dirty22Totals) dirty22Totals = payload.dirty22Totals;
+            holesPlayedCount = Number(payload.holesPlayed || 0);
+            dismissed9HolePrompt = false;
+            currentHole = 1;
+            setHistoryMode('');
+            if (payload.roundDate) currentRoundDate = String(payload.roundDate).trim();
+            currentTeeTime = typeof payload.teeTime === 'string' ? payload.teeTime.trim() : '';
+            updateCourseLabel(payload.course || currentCourseName);
+            saveLocalState();
+            updateTeeTimeTimerUI();
+            resetRoundActionConfirm();
+            resetDeleteClearMenuConfirm();
+            updateRoundActionButtons();
+            if (successView === 'roundSetup') showRoundSetup();
+            else {
+              showHome();
+              const tabLabel = payload.archivedSheetName ? ' "' + payload.archivedSheetName + '"' : '';
+              setStatus(skipArchive ? 'Scorecard cleared' : (cleanTargetArchive ? 'Updated' + tabLabel + ' & cleared scorecard' : 'Round saved to' + tabLabel + ' & scorecard cleared'));
+            }
+          })
+          .withFailureHandler(err => {
+            if (leftBtn) leftBtn.disabled = false;
+            if (rightBtn) rightBtn.disabled = false;
+            resetRoundActionConfirm();
+            resetDeleteClearMenuConfirm();
+            setStatus('Could not complete round action: ' + (err?.message || err), true);
+          })
+          .resetScorecard(Boolean(skipArchive), cleanTargetArchive);
+      };
+
+      const holeKeys = Object.keys(pendingByHole).filter(h => Array.isArray(pendingByHole[h]) && pendingByHole[h].length > 0);
+      if (!skipArchive && holeKeys.length > 0) {
+        let idx = 0;
+        const flushNext = () => {
+          if (idx >= holeKeys.length) { runReset(); return; }
+          const hKey = holeKeys[idx++];
+          google.script.run
+            .withSuccessHandler(() => { delete pendingByHole[hKey]; saveLocalState(); flushNext(); })
+            .withFailureHandler(err => {
+              if (leftBtn) leftBtn.disabled = false;
+              if (rightBtn) rightBtn.disabled = false;
+              resetRoundActionConfirm();
+              resetDeleteClearMenuConfirm();
+              setStatus('Could not sync final scores before saving: ' + (err?.message || err), true);
+            })
+            .saveScorecardChanges(Number(hKey), pendingByHole[hKey]);
+        };
+        flushNext();
+      } else {
+        runReset();
+      }
+    }
+
+    function updateTopBarButtons() {
+      const scBtn = document.getElementById('scorecardToggleBtn');
+      const teamBtn = document.getElementById('teamJackwadToggleBtn');
+      const indvBtn = document.getElementById('indvJackwadToggleBtn');
+      const menuBtn = document.getElementById('menuToggleBtn');
+      const vis = getTopBarVisibilityConfig_();
+
+      scBtn.classList.toggle('hidden', !vis.showScorecard);
+      indvBtn.classList.toggle('hidden', !vis.showIndvJackwad);
+      teamBtn.classList.toggle('hidden', !vis.showTeamJackwad);
+
+      if (activeView === 'teamJackwad' && !vis.showTeamJackwad) {
+        activeView = vis.showIndvJackwad ? 'indvJackwad' : 'scorecard';
+        hideAllViews_();
+        if (activeView === 'indvJackwad') { renderIndvJackwadTable(); document.getElementById('indvJackwadView').classList.remove('hidden'); }
+        else { renderScorecardTable(); document.getElementById('scorecardView').classList.remove('hidden'); }
+      } else if (activeView === 'indvJackwad' && !vis.showIndvJackwad) {
+        activeView = 'scorecard';
+        hideAllViews_();
+        renderScorecardTable();
+        document.getElementById('scorecardView').classList.remove('hidden');
+      }
+
+      scBtn.setAttribute('aria-expanded', String(activeView === 'scorecard'));
+      scBtn.innerHTML = activeView === 'scorecard' ? 'Score<br>Entry' : 'Score<br>Card';
+      indvBtn.setAttribute('aria-expanded', String(activeView === 'indvJackwad'));
+      indvBtn.innerHTML = activeView === 'indvJackwad' ? 'Score<br>Entry' : 'Indv.<br>Jackwad';
+      teamBtn.setAttribute('aria-expanded', String(activeView === 'teamJackwad'));
+      teamBtn.innerHTML = activeView === 'teamJackwad' ? 'Score<br>Entry' : 'Team<br>Jackwad';
+
+      if (activeView === 'menu') { menuBtn.setAttribute('aria-expanded', 'true'); menuBtn.innerHTML = 'Close<br>Menu'; }
+      else if (['history', 'roundSetup', 'deletePastRounds', 'stats'].includes(activeView)) { menuBtn.setAttribute('aria-expanded', 'true'); menuBtn.innerHTML = 'Back to<br>Menu'; }
+      else { menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.innerHTML = '☰<br>Menu'; }
+    }
+
+    function handleMenuTopBtn() {
+      if (['history', 'roundSetup', 'deletePastRounds', 'stats'].includes(activeView)) return showMenu();
+      if (activeView === 'menu') return returnToScoreEntry();
+      showMenu();
+    }
+
+    function hideAllViews_() {
+      updateHistoryThemeForView_();
+      ['homeView', 'entryView', 'menuView', 'roundSetupView', 'historyView', 'deletePastRoundsView', 'scorecardView', 'teamJackwadView', 'indvJackwadView']
+        .forEach(id => document.getElementById(id)?.classList.add('hidden'));
+      const statsView = document.getElementById('statsView');
+      if (statsView) statsView.style.display = 'none';
+      document.querySelector('.topbar')?.classList.toggle('hidden', activeView === 'home');
+    }
+
+    function showStatsPage() {
+      closeMenuDeleteRoundsPanel();
+      resetDeleteClearMenuConfirm();
+      activeView = 'stats';
+      hideAllViews_();
+      const statsView = document.getElementById('statsView');
+      if (statsView) statsView.style.display = 'flex';
+      updateTopBarButtons();
+      updateRoundActionButtons();
+      loadStatsPage(currentStatsFilter || 'ALL');
+    }
+
+    function showHome() {
+      historyMenuMode = false;
+      closeMenuDeleteRoundsPanel();
+      resetDeleteClearMenuConfirm();
+      activeView = 'home';
+      hideAllViews_();
+      document.getElementById('homeView').classList.remove('hidden');
+      updateRoundActionButtons();
+      setStatus('');
+    }
+
+    function handlePlayGolfFromHome() {
+      if (getEffectiveHolesPlayed() > 0 || hasPendingChanges()) returnToScoreEntry();
+      else showRoundSetup();
+    }
+
+    function handleReviewRoundsFromHome() { showRoundHistory(); }
+
+    function showMenu() {
+      closeMenuDeleteRoundsPanel();
+      resetDeleteClearMenuConfirm();
+      activeView = 'menu';
+      hideAllViews_();
+      document.getElementById('menuView').classList.remove('hidden');
+      document.getElementById('normalMenuOptions').classList.toggle('hidden', historyMenuMode);
+      document.getElementById('historyMenuOptions').classList.toggle('hidden', !historyMenuMode);
+      document.getElementById('menuTitle').textContent = historyMenuMode ? 'Round History Menu' : 'Menu';
+      updateTopBarButtons();
+      updateRoundActionButtons();
+    }
+
+    function restoreCachedRoundSetup_() {
+      try {
+        const cached = JSON.parse(localStorage.getItem(ROUND_SETUP_CACHE_KEY) || 'null');
+        if (!cached || typeof cached !== 'object') return false;
+        populateRoundSetup(cached);
+        roundSetupLoaded = true;
+        return true;
+      } catch { return false; }
+    }
+
+    function showRoundSetup(onComplete) {
+      closeMenuDeleteRoundsPanel();
+      resetDeleteClearMenuConfirm();
+      activeView = 'roundSetup';
+      hideAllViews_();
+      syncRoundSetupHistoryButtons_();
+      document.getElementById('roundSetupView').classList.remove('hidden');
+      updateTopBarButtons();
+      updateRoundActionButtons();
+
+      const hasCached = restoreCachedRoundSetup_();
+      if (!navigator.onLine) {
+        setStatus(hasCached ? 'Offline — showing saved Round Setup.' : 'A connection is required to load or save Round Setup.', !hasCached);
+        onComplete?.();
+        return;
+      }
+      if (roundSetupLoading) return;
+      roundSetupLoading = true;
+      if (roundSetupLoadTimer) clearTimeout(roundSetupLoadTimer);
+      roundSetupLoadTimer = setTimeout(() => {
+        if (roundSetupLoading) { roundSetupLoading = false; setStatus('Round setup timed out — check connection or tap Menu to retry.', true); onComplete?.(); }
+      }, 15000);
+
+      setStatus(hasCached ? 'Refreshing round setup…' : 'Loading round setup…');
+      google.script.run
+        .withSuccessHandler(data => {
+          roundSetupLoading = false;
+          if (roundSetupLoadTimer) { clearTimeout(roundSetupLoadTimer); roundSetupLoadTimer = null; }
+          const safeData = data && typeof data === 'object' ? data : {};
+          populateRoundSetup(safeData);
+          roundSetupLoaded = true;
+          try { localStorage.setItem(ROUND_SETUP_CACHE_KEY, JSON.stringify(safeData)); } catch {}
+          if (activeView === 'roundSetup') setStatus('Round setup loaded');
+          onComplete?.();
+        })
+        .withFailureHandler(err => {
+          roundSetupLoading = false;
+          if (roundSetupLoadTimer) { clearTimeout(roundSetupLoadTimer); roundSetupLoadTimer = null; }
+          setStatus('Could not load Round Setup: ' + (err?.message || err), true);
+          onComplete?.();
+        })
+        .getRoundSetupData();
+    }
+
+    function showRoundHistory() {
+      if (!navigator.onLine) { setStatus('A connection is required to load Round History.', true); return; }
+      closeMenuDeleteRoundsPanel();
+      resetDeleteClearMenuConfirm();
+      historyMenuMode = false;
+      syncRoundSetupHistoryButtons_();
+      activeView = 'history';
+      hideAllViews_();
+      document.getElementById('historyView').classList.remove('hidden');
+      updateTopBarButtons();
+      updateRoundActionButtons();
+      const cached = readCachedRoundsList_();
+      if (cached) { renderRoundHistoryList(cached); setStatus('Showing cached rounds · refreshing…'); }
+      else { document.getElementById('historyListWrap').innerHTML = 'Loading past rounds…'; setStatus('Loading past rounds…'); }
+
+      google.script.run
+        .withSuccessHandler(rounds => { writeCachedRoundsList_(rounds); if (activeView === 'history') { renderRoundHistoryList(rounds); setStatus('Round history loaded'); } })
+        .withFailureHandler(err => { if (!cached) setStatus('Could not load Round History: ' + (err?.message || err), true); else if (activeView === 'history') setStatus('Showing cached rounds (refresh failed)'); })
+        .getArchivedRoundsList();
+    }
+
+    function refreshRoundHistory(clickedBtn) {
+      if (!navigator.onLine) { setStatus('A connection is required to refresh Round History.', true); return; }
+      clearCachedRoundsList_();
+      if (clickedBtn) { clickedBtn.disabled = true; clickedBtn.textContent = 'Refreshing…'; }
+      document.getElementById('historyListWrap').innerHTML = 'Refreshing past rounds…';
+      setStatus('Refreshing past rounds from Google Sheets…');
+      google.script.run
+        .withSuccessHandler(rounds => {
+          if (clickedBtn) { clickedBtn.disabled = false; clickedBtn.textContent = 'Refresh'; }
+          writeCachedRoundsList_(rounds);
+          if (activeView === 'history') { renderRoundHistoryList(rounds); setStatus('Round history refreshed'); }
+        })
+        .withFailureHandler(err => {
+          if (clickedBtn) { clickedBtn.disabled = false; clickedBtn.textContent = 'Refresh'; }
+          setStatus('Could not refresh Round History: ' + (err?.message || err), true);
+        })
+        .getArchivedRoundsList(true);
+    }
+
+    function renderRoundHistoryList(rounds) {
+      const wrap = document.getElementById('historyListWrap');
+      if (!wrap) return;
+      if (!Array.isArray(rounds) || rounds.length === 0) {
+        wrap.innerHTML = '<p class="history-empty-msg">No saved past rounds found.</p>';
+        return;
+      }
+      wrap.replaceChildren();
+      rounds.forEach(item => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'history-round-btn';
+        const parts = [];
+        if (item.dateStamp) parts.push(String(item.dateStamp).trim());
+        if (Number(item.copySuffix) > 1) parts.push('#' + Number(item.copySuffix));
+        if (item.course) parts.push(String(item.course).trim());
+        if (item.playersLabel) parts.push(String(item.playersLabel).trim());
+        if (Number(item.holesPlayed) > 0) parts.push(Number(item.holesPlayed) + ' holes');
+        btn.textContent = parts.join(' · ');
+        btn.onclick = () => loadPastRoundIntoScorecard(item.sheetName, btn);
+        wrap.appendChild(btn);
+      });
+    }
+
+    function applyReferencePlayerToSetup(initials, indexVal) {
+      const initInputs = Array.from(document.querySelectorAll('.setup-initials'));
+      const idxInputs = Array.from(document.querySelectorAll('.setup-index'));
+      if (!initInputs.length || !idxInputs.length) return;
+      let targetSlot = initInputs.findIndex(input => !input.value.trim());
+      if (targetSlot === -1) { targetSlot = nextSetupSlotIndex % initInputs.length; nextSetupSlotIndex = (targetSlot + 1) % initInputs.length; }
+      else nextSetupSlotIndex = (targetSlot + 1) % initInputs.length;
+      const cleanInit = initials && initials !== '—' ? String(initials).trim().toUpperCase() : '';
+      const cleanIdx = indexVal && indexVal !== '—' ? String(indexVal).trim() : '';
+      initInputs[targetSlot].value = cleanInit;
+      if (idxInputs[targetSlot]) idxInputs[targetSlot].value = targetSlot === 3 && cleanInit === 'PAR' ? '0' : cleanIdx;
+      updateTopBarButtons();
+      setStatus('Filled Player ' + (targetSlot + 1) + (cleanInit ? ' (' + cleanInit + ')' : ''));
+    }
+
+    function populateRoundSetup(data) {
+      const safeData = data && typeof data === 'object' ? data : {};
+      const courseSelect = document.getElementById('setupCourse');
+      const options = Array.isArray(safeData.courses) ? safeData.courses : [];
+      courseSelect.replaceChildren();
+      const placeholder = document.createElement('option');
+      placeholder.value = '';
+      placeholder.textContent = 'Choose a course';
+      courseSelect.appendChild(placeholder);
+      options.forEach(course => { const opt = document.createElement('option'); opt.value = course; opt.textContent = course; courseSelect.appendChild(opt); });
+      if (safeData.course && !options.includes(safeData.course)) { const opt = document.createElement('option'); opt.value = safeData.course; opt.textContent = safeData.course; courseSelect.appendChild(opt); }
+      courseSelect.value = safeData.course || '';
+
+      const dateInput = document.getElementById('setupRoundDate');
+      if (dateInput) dateInput.value = parseMmDdYyToIsoDate_(safeData.roundDate || currentRoundDate || formatFallbackMmDdYy_());
+
+      const teeEl = document.getElementById('setupTeeTime');
+      if (teeEl) teeEl.value = (typeof safeData.teeTime === 'string' && safeData.teeTime.trim()) ? safeData.teeTime.trim() : currentTeeTime;
+
+      const initials = Array.isArray(safeData.initials) ? safeData.initials : [];
+      const indexes = Array.isArray(safeData.indexes) ? safeData.indexes : [];
+      document.querySelectorAll('.setup-initials').forEach((input, i) => { input.value = initials[i] || ''; });
+      document.querySelectorAll('.setup-index').forEach((input, i) => {
+        const isP4Par = i === 3 && String(initials[3] || '').trim().toUpperCase() === 'PAR';
+        input.value = isP4Par ? '0' : (indexes[i] ?? '');
+      });
+
+      const carrySelect = document.getElementById('carryOverQuarters');
+      carrySelect.replaceChildren();
+      for (let i = 0; i <= 50; i++) { const opt = document.createElement('option'); opt.value = String(i); opt.textContent = String(i); carrySelect.appendChild(opt); }
+      const carryValue = Number(safeData.carryOverQuarters ?? 0);
+      carrySelect.value = String(Number.isInteger(carryValue) && carryValue >= 0 && carryValue <= 50 ? carryValue : 0);
+
+      const refGridEl = document.getElementById('setupPlayerRefGrid');
+      if (refGridEl) {
+        nextSetupSlotIndex = 0;
+        const directory = Array.isArray(safeData.playerDirectory) ? safeData.playerDirectory : [];
+        refGridEl.replaceChildren();
+        if (!directory.length) {
+          refGridEl.innerHTML = '<div class="menu-list-msg menu-list-msg--span">No player reference data found.</div>';
+        } else {
+          const frag = document.createDocumentFragment();
+          directory.forEach(item => {
+            const chip = document.createElement('button');
+            chip.type = 'button';
+            chip.className = 'setup-ref-chip';
+            const initText = item?.initials || '—';
+            const idxText = (item?.index !== undefined && item?.index !== null && item?.index !== '') ? item.index : '—';
+            chip.setAttribute('aria-label', 'Use ' + initText + ' with index ' + idxText);
+            const initEl = document.createElement('div'); initEl.className = 'setup-ref-init'; initEl.textContent = initText;
+            const idxEl = document.createElement('div'); idxEl.className = 'setup-ref-idx'; idxEl.textContent = idxText;
+            chip.onclick = () => applyReferencePlayerToSetup(initText, idxText);
+            chip.append(initEl, idxEl);
+            frag.appendChild(chip);
+          });
+          refGridEl.appendChild(frag);
+        }
+      }
+      syncRoundSetupHistoryButtons_();
+      updateTopBarButtons();
+    }
+
+    function readSetupTeeTimeValue_() {
+      return String(document.getElementById('setupTeeTime')?.value || '').trim();
+    }
+
+    function beginStartingNewRound(archiveCurrentRound, btn, course, selectedDateMmDdYy, teeTime) {
+      if (saveInFlight) { setStatus('A score is still syncing to Google Sheets. Please try again in a moment.', true); return; }
+      if (saveTimer) { clearTimeout(saveTimer); saveTimer = null; }
+      if (retryTimer) { clearTimeout(retryTimer); retryTimer = null; }
+      btn.disabled = true;
+      btn.textContent = 'Starting New Round…';
+      setStatus(archiveCurrentRound ? 'Saving any pending scores, then saving the current round…' : 'Saving any pending changes before clearing the scorecard…');
+
+      const runStartNewRound = () => {
+        setStatus(archiveCurrentRound ? 'Saving the current round and starting fresh…' : 'Clearing the current round and starting fresh…');
+        google.script.run
+          .withSuccessHandler(payload => {
+            clearCachedRoundsList_();
+            allHolesData = payload.holes;
+            draftByHole = {}; pendingByHole = {}; inFlightBatch = null; saveInFlight = false;
+            if (Array.isArray(payload.courseHandicaps)) courseHandicaps = payload.courseHandicaps;
+            applyParHandicap_();
+            nineTotals = payload.nineTotals || { front: ['', '', '', ''], back: ['', '', '', ''] };
+            netTotals = payload.netTotals || ['', '', '', ''];
+            jackwadTotals = payload.jackwadTotals || { team1: '', team2: '' };
+            if (payload.dirty22Totals) dirty22Totals = payload.dirty22Totals;
+            holesPlayedCount = Number(payload.holesPlayed || 0);
+            currentHole = 1;
+            dismissed9HolePrompt = false;
+            setHistoryMode('');
+            currentRoundDate = payload.roundDate ? String(payload.roundDate).trim() : selectedDateMmDdYy;
+            currentTeeTime = typeof payload.teeTime === 'string' ? payload.teeTime.trim() : teeTime;
+            updateCourseLabel(payload.course || course);
+            saveLocalState();
+            updateTeeTimeTimerUI();
+            btn.disabled = false;
+            btn.textContent = 'Start New Round';
+            roundSetupLoaded = false;
+            returnToScoreEntry();
+            setStatus('New round is ready.');
+          })
+          .withFailureHandler(err => {
+            btn.disabled = false;
+            btn.textContent = 'Start New Round';
+            setStatus('Could not start the new round: ' + (err?.message || err), true);
+          })
+          .saveRoundSetupAndReset({
+            initials: Array.from(document.querySelectorAll('.setup-initials')).map(el => el.value.trim().toUpperCase()),
+            indexes: Array.from(document.querySelectorAll('.setup-index')).map(el => el.value.trim()),
+            course,
+            roundDate: selectedDateMmDdYy,
+            teeTime,
+            carryOverQuarters: Number(document.getElementById('carryOverQuarters').value)
+          }, !archiveCurrentRound, archiveCurrentRound ? loadedArchiveSheetName : '');
+      };
+
+      const flushPendingThenStart = () => {
+        const nextHole = Object.keys(pendingByHole).map(Number).filter(h => Array.isArray(pendingByHole[h]) && pendingByHole[h].length > 0).sort((a, b) => a - b)[0];
+        if (!nextHole) return runStartNewRound();
+        const batch = pendingByHole[nextHole];
+        delete pendingByHole[nextHole];
+        saveLocalState();
+        google.script.run
+          .withSuccessHandler(() => flushPendingThenStart())
+          .withFailureHandler(err => {
+            pendingByHole[nextHole] = batch.concat(pendingByHole[nextHole] || []);
+            saveLocalState();
+            btn.disabled = false;
+            btn.textContent = 'Start New Round';
+            setStatus('Could not sync scores before starting the new round: ' + (err?.message || err), true);
+          })
+          .saveScorecardChanges(nextHole, batch);
+      };
+
+      flushPendingThenStart();
+    }
+
+    function startNewRoundFromSetup() {
+      const btn = document.getElementById('startNewRoundBtn');
+      if (!btn) return;
+      if (!navigator.onLine) { setStatus('A connection is required to start a new round.', true); return; }
+      if (!roundSetupLoaded || roundSetupLoading) { setStatus('Please wait for Round Setup to finish loading.', true); return; }
+      if (saveInFlight) { setStatus('A score is still syncing to Google Sheets. Please try again in a moment.', true); return; }
+
+      const initials = Array.from(document.querySelectorAll('.setup-initials')).map(el => el.value.trim().toUpperCase());
+      const indexes = Array.from(document.querySelectorAll('.setup-index')).map(el => el.value.trim());
+      if (initials.length !== 4 || indexes.length !== 4) { setStatus('Please enter all four player positions.', true); return; }
+      if (initials[3] === 'PAR') indexes[3] = '0';
+
+      for (let i = 0; i < indexes.length; i++) {
+        if (indexes[i] !== '' && !Number.isFinite(Number(indexes[i]))) {
+          setStatus('Player ' + (i + 1) + ' index must be a number.', true);
+          document.querySelectorAll('.setup-index')[i].focus();
+          return;
+        }
+      }
+
+      const course = document.getElementById('setupCourse').value;
+      const dateInput = document.getElementById('setupRoundDate');
+      const selectedDateMmDdYy = dateInput?.value ? formatIsoDateToMmDdYy_(dateInput.value) : (currentRoundDate || formatFallbackMmDdYy_());
+      const teeTime = readSetupTeeTimeValue_();
+      const carryOverQuarters = Number(document.getElementById('carryOverQuarters').value);
+      if (!Number.isInteger(carryOverQuarters) || carryOverQuarters < 0 || carryOverQuarters > 50) {
+        setStatus('Carry Over Quarters must be a whole number from 0 to 50.', true);
+        document.getElementById('carryOverQuarters').focus();
+        return;
+      }
+
+      const activeHoles = getEffectiveHolesPlayed();
+      if (activeHoles > 0 || hasPendingChanges()) {
+        const holeLabel = activeHoles === 1 ? '1 hole' : `${activeHoles} holes`;
+        showNewRoundChoice(
+          `Warning: There is currently an active round on the scorecard (${holeLabel} entered). Starting a new round will replace those scores.\n\nWould you like to save the current round before starting a new one, clear it without saving, or cancel?`,
+          () => beginStartingNewRound(true, btn, course, selectedDateMmDdYy, teeTime),
+          () => beginStartingNewRound(false, btn, course, selectedDateMmDdYy, teeTime),
+          () => setStatus('Start new round cancelled — current scorecard kept as is')
+        );
+      } else {
+        beginStartingNewRound(false, btn, course, selectedDateMmDdYy, teeTime);
+      }
+    }
+
+    function saveSetupAndReturnToScoreEntry() {
+      if (!navigator.onLine) { setStatus('A connection is required to save Round Setup.', true); return; }
+      if (!roundSetupLoaded) { setStatus('Please wait for Round Setup to finish loading.', true); return; }
+      const initials = Array.from(document.querySelectorAll('.setup-initials')).map(el => el.value.trim().toUpperCase());
+      const indexes = Array.from(document.querySelectorAll('.setup-index')).map(el => el.value.trim());
+      if (initials[3] === 'PAR') indexes[3] = '0';
+      for (let i = 0; i < indexes.length; i++) {
+        if (indexes[i] !== '' && !Number.isFinite(Number(indexes[i]))) {
+          setStatus('Player ' + (i + 1) + ' index must be a number.', true);
+          document.querySelectorAll('.setup-index')[i].focus();
+          return;
+        }
+      }
+      const course = document.getElementById('setupCourse').value;
+      const dateInput = document.getElementById('setupRoundDate');
+      const selectedDateMmDdYy = dateInput?.value ? formatIsoDateToMmDdYy_(dateInput.value) : (currentRoundDate || formatFallbackMmDdYy_());
+      const teeTime = readSetupTeeTimeValue_();
+      const carryOverQuarters = Number(document.getElementById('carryOverQuarters').value);
+      const btn = document.getElementById('saveAndReturnSetupBtn');
+      btn.disabled = true;
+      setStatus('Saving Round Setup changes…');
+      google.script.run
+        .withSuccessHandler(() => {
+          btn.disabled = false;
+          if (selectedDateMmDdYy) { currentRoundDate = selectedDateMmDdYy; updateScorecardTitle(); }
+          currentTeeTime = teeTime;
+          updateTeeTimeTimerUI();
+          saveLocalState();
+          updateCourseLabel(course);
+          returnToScoreEntry();
+          syncFromSheets(false, 'Round Setup changes saved');
+        })
+        .withFailureHandler(err => {
+          btn.disabled = false;
+          setStatus('Could not save Round Setup: ' + (err?.message || err), true);
+        })
+        .saveRoundSetup({ initials, indexes, course, roundDate: selectedDateMmDdYy, teeTime, carryOverQuarters });
+    }
+
+    function returnToScoreEntry() {
+      closeMenuDeleteRoundsPanel();
+      resetDeleteClearMenuConfirm();
+      activeView = 'entry';
+      hideAllViews_();
+      document.getElementById('entryView').classList.remove('hidden');
+      updateTopBarButtons();
+      updateRoundActionButtons();
+      updateTeeTimeTimerUI();
+      if (allHolesData?.[currentHole]) renderHole(currentHole);
+    }
+
+    function loadPastRoundIntoScorecard(sheetName, clickedBtn) {
+      if (!navigator.onLine) { setStatus('A connection is required to load a past round.', true); return; }
+      const executeLoad = () => {
+        if (clickedBtn) clickedBtn.disabled = true;
+        setStatus('Loading "' + sheetName + '" into Scorecard…');
+        google.script.run
+          .withSuccessHandler(payload => {
+            if (clickedBtn) clickedBtn.disabled = false;
+            allHolesData = payload.holes;
+            draftByHole = {}; pendingByHole = {}; inFlightBatch = null;
+            if (Array.isArray(payload.courseHandicaps)) courseHandicaps = payload.courseHandicaps;
+            applyParHandicap_();
+            nineTotals = payload.nineTotals || { front: ['', '', '', ''], back: ['', '', '', ''] };
+            netTotals = payload.netTotals || ['', '', '', ''];
+            jackwadTotals = payload.jackwadTotals || { team1: '', team2: '' };
+            if (payload.dirty22Totals) dirty22Totals = payload.dirty22Totals;
+            holesPlayedCount = Number(payload.holesPlayed || 0);
+            dismissed9HolePrompt = false;
+            currentHole = 1;
+            setHistoryMode(payload.loadedArchiveName || sheetName);
+            historyMenuMode = true;
+            syncRoundSetupHistoryButtons_();
+            if (payload.roundDate) currentRoundDate = String(payload.roundDate).trim();
+            currentTeeTime = typeof payload.teeTime === 'string' ? payload.teeTime.trim() : '';
+            updateCourseLabel(payload.course || '');
+            saveLocalState();
+            updateTeeTimeTimerUI();
+            closeMenuDeleteRoundsPanel();
+            resetDeleteClearMenuConfirm();
+            activeView = 'scorecard';
+            hideAllViews_();
+            renderScorecardTable();
+            document.getElementById('scorecardView').classList.remove('hidden');
+            updateTopBarButtons();
+            updateRoundActionButtons();
+            setStatus('Loaded "' + loadedArchiveSheetName + '" — edits will update this tab when saved');
+          })
+          .withFailureHandler(err => {
+            if (clickedBtn) clickedBtn.disabled = false;
+            setStatus('Could not load past round: ' + (err?.message || err), true);
+          })
+          .loadArchivedRoundIntoScorecard(sheetName);
+      };
+
+      const activeHoles = getEffectiveHolesPlayed();
+      if (activeHoles > 0 || hasPendingChanges()) {
+        const holeLabel = activeHoles === 1 ? '1 hole' : `${activeHoles} holes`;
+        showCustomConfirm('Load Past Round?', `There is currently ${holeLabel} entered on the active scorecard. Loading "${sheetName}" will overwrite those scores.`, 'Load Round', executeLoad, () => setStatus('Load cancelled — active round kept on scorecard'));
+        return;
+      }
+      executeLoad();
+    }
+
+    function toggleSubView(targetView) {
+      if (activeView === targetView) return returnToScoreEntry();
+      const vis = getTopBarVisibilityConfig_();
+      if (targetView === 'teamJackwad' && !vis.showTeamJackwad) return;
+      if (targetView === 'indvJackwad' && !vis.showIndvJackwad) return;
+      closeMenuDeleteRoundsPanel();
+      resetDeleteClearMenuConfirm();
+      activeView = targetView;
+      hideAllViews_();
+      if (targetView === 'scorecard') { renderScorecardTable(); document.getElementById('scorecardView').classList.remove('hidden'); }
+      else if (targetView === 'teamJackwad') { renderTeamJackwadTable(); document.getElementById('teamJackwadView').classList.remove('hidden'); }
+      else if (targetView === 'indvJackwad') { renderIndvJackwadTable(); document.getElementById('indvJackwadView').classList.remove('hidden'); }
+      updateTopBarButtons();
+      updateRoundActionButtons();
+    }
+
+    function refreshActiveSubView() {
+      if (activeView === 'scorecard') renderScorecardTable();
+      else if (activeView === 'teamJackwad') renderTeamJackwadTable();
+      else if (activeView === 'indvJackwad') renderIndvJackwadTable();
+    }
+
+    function getScoreMarkClass(score, par) {
+      if (!Number.isFinite(score) || !Number.isFinite(par)) return '';
+      const diff = score - par;
+      if (diff <= -3) return 'albatross';
+      if (diff <= -2) return 'eagle';
+      if (diff === -1) return 'birdie';
+      if (diff === 1) return 'bogey';
+      if (diff === 2) return 'dbogey';
+      if (diff >= 3) return 'tbogey';
+      return '';
+    }
+
+    function formatPlayerInitialDotCh_(name, chVal) {
+      const cleanName = escapeHtml(String(name || '').trim() || 'P');
+      const cleanCh = chVal !== undefined && chVal !== null && String(chVal).trim() !== '' ? escapeHtml(String(chVal).trim()) : '';
+      return cleanCh ? `<span class="sc-player-init">${cleanName}</span> · <span class="sc-player-ch">${cleanCh}</span>` : `<span class="sc-player-init">${cleanName}</span>`;
+    }
+
+    function formatDirty22Points_(raw, isTotalRow) {
+      if (raw === null || raw === undefined || String(raw).trim() === '') return { text: '', cls: '' };
+      const num = Number(raw);
+      if (!Number.isFinite(num) || num === 0) return { text: '', cls: '' };
+      if (isTotalRow) return { text: String(num), cls: '' };
+      return num > 0 ? { text: '+' + num, cls: 'pos' } : { text: String(num), cls: 'neg' };
+    }
+
+    function formatDirty22Escrow_(raw) {
+      const clean = String(raw || '').trim();
+      return (!clean || clean === '0') ? '' : escapeHtml(clean);
+    }
+
+    function renderScorecardTable() {
+      updateScorecardTitle();
+      if (!allHolesData?.[1]) return;
+      applyParHandicap_();
+      const playersMeta = allHolesData[1].players || [];
+      const p4IsPar = isPlayer4Par_(allHolesData[1]);
+      const visiblePlayers = playersMeta.map((p, idx) => ({ meta: p, pIdx: idx })).filter(item => !(p4IsPar && item.pIdx === 3) && !isPlayerSlotBlank_(item.meta, item.pIdx));
+
+      const rootStyles = getComputedStyle(document.documentElement);
+      const getRootNum = (name, fallback) => { const v = parseFloat(rootStyles.getPropertyValue(name)); return Number.isFinite(v) ? v : fallback; };
+      const holeW = getRootNum('--hole-width', 8), parW = getRootNum('--par-width', 5), hcpW = getRootNum('--hcp-width', 5), par3W = getRootNum('--par3-width', 9), potW = getRootNum('--pot-width', 6);
+      const remainingWidth = getRootNum('--player-share-width', 100 - (holeW + parW + hcpW + par3W + potW));
+      const activeCount = Math.max(1, visiblePlayers.length);
+      const d22Width = `${((remainingWidth * getRootNum('--d22-ratio', 0.25)) / activeCount).toFixed(2)}%`;
+      const scoreWidth = `${((remainingWidth * getRootNum('--score-ratio', 0.48)) / activeCount).toFixed(2)}%`;
+      const puttWidth = `${((remainingWidth * getRootNum('--putt-ratio', 0.27)) / activeCount).toFixed(2)}%`;
+
+      let totalPar = 0, frontPar = 0, backPar = 0;
+      const playerScoreTotals = playersMeta.map(() => 0), playerPuttTotals = playersMeta.map(() => 0);
+      const frontPuttTotals = playersMeta.map(() => 0), backPuttTotals = playersMeta.map(() => 0);
+      const playerHasScore = playersMeta.map(() => false), playerHasPutts = playersMeta.map(() => false);
+      const frontHasPutts = playersMeta.map(() => false), backHasPutts = playersMeta.map(() => false);
+
+      let colgroupHtml = `<colgroup><col style="width:${holeW}%"><col style="width:${parW}%"><col style="width:${hcpW}%">`;
+      visiblePlayers.forEach(() => { colgroupHtml += `<col style="width:${d22Width}"><col style="width:${scoreWidth}"><col style="width:${puttWidth}">`; });
+      colgroupHtml += `<col style="width:${par3W}%"><col style="width:${potW}%"></colgroup>`;
+
+      let theadHtml = '<thead><tr class="sc-group-row"><th class="sc-hole-col" rowspan="2">Hole</th><th class="sc-par-col" rowspan="2" colspan="2"><span class="sc-par-head-val">Par</span><br><span class="sc-hcp-head-val">Hcp</span></th>';
+      visiblePlayers.forEach(({ meta, pIdx }) => {
+        theadHtml += `<th class="sc-player-group" colspan="3" rowspan="2">${formatPlayerInitialDotCh_(meta.name, courseHandicaps?.[pIdx])}</th>`;
+      });
+      theadHtml += '<th class="sc-par3-col" rowspan="2">Par 3 Q\'s</th><th class="sc-pot-col" rowspan="2">Pot</th></tr></thead>';
+
+      const buildHoleRowHtml = h => {
+        const holeObj = allHolesData[h];
+        const par = Number.isFinite(holeObj?.par) ? holeObj.par : null;
+        const hcp = Number.isFinite(holeObj?.handicap) ? holeObj.handicap : null;
+        const greenieWinner = String(holeObj?.dirty22Greenie || '').trim().toUpperCase();
+        if (par !== null) { totalPar += par; if (h <= 9) frontPar += par; else backPar += par; }
+
+        let rowHtml = `<tr><td class="sc-hole-cell">${h}</td><td class="sc-par-cell">${par !== null ? par : '—'}</td><td class="sc-hcp-cell">${hcp !== null ? hcp : ''}</td>`;
+        visiblePlayers.forEach(({ meta, pIdx }) => {
+          const pData = holeObj?.players?.[pIdx] || null;
+          const score = Number.isFinite(pData?.score) ? pData.score : null;
+          const putts = Number.isFinite(pData?.putts) ? pData.putts : null;
+          const safeDot = escapeHtml(String(pData?.puttInfo ?? '').trim());
+          const pInit = String(meta?.initials || meta?.name || '').trim().toUpperCase();
+          const isGreenie = Boolean(greenieWinner && pInit && greenieWinner === pInit);
+          const greenieCls = isGreenie ? ((score !== null && par !== null && score <= par) ? ' dirty22-greenie' : ' dirty22-greenie-nopar') : '';
+
+          const ptsFmt = formatDirty22Points_(pData?.dirty22Points, false);
+          rowHtml += `<td class="sc-d22-cell${greenieCls}"><div class="sc-d22-stack"><span class="d22-pts ${ptsFmt.cls}">${escapeHtml(ptsFmt.text)}</span><span class="d22-escrow">${formatDirty22Escrow_(pData?.dirty22Escrow)}</span></div></td>`;
+
+          if (score !== null) {
+            playerScoreTotals[pIdx] += score; playerHasScore[pIdx] = true;
+            const markClass = getScoreMarkClass(score, par);
+            const netScore = Number.isFinite(pData?.netScore) ? pData.netScore : null;
+            const netCls = (netScore !== null && par !== null && (netScore - par) >= 3) ? ' net-tbogey' : '';
+            rowHtml += `<td class="sc-score-cell${greenieCls}"><span class="mark ${markClass}${netCls}">${score}</span></td>`;
+          } else {
+            rowHtml += `<td class="sc-score-cell${greenieCls}">—</td>`;
+          }
+
+          if (putts !== null) {
+            playerPuttTotals[pIdx] += putts; playerHasPutts[pIdx] = true;
+            if (h <= 9) { frontPuttTotals[pIdx] += putts; frontHasPutts[pIdx] = true; }
+            else { backPuttTotals[pIdx] += putts; backHasPutts[pIdx] = true; }
+          }
+          rowHtml += `<td class="sc-putt-cell${greenieCls}"><div class="sc-putt-stack"><span class="putt-dot" aria-hidden="true">${safeDot}</span><span class="putt-num">${putts !== null ? putts : '—'}</span></div></td>`;
+        });
+
+        const par3Q = escapeHtml(holeObj?.par3Q || '');
+        const potHtml = escapeHtml(holeObj?.dirty22Pot || '').replace(/\d*G/g, m => `<span class="pot-greenie-g">${m}</span>`);
+        const potGreenieCls = (par === 3 && greenieWinner === 'X') ? ' dirty22-greenie' : '';
+        rowHtml += `<td class="sc-par3-cell">${par3Q}</td><td class="sc-pot-cell${potGreenieCls}">${potHtml}</td></tr>`;
+        return rowHtml;
+      };
+
+      let frontRowsHtml = ''; for (let h = 1; h <= 9; h++) frontRowsHtml += buildHoleRowHtml(h);
+      let backRowsHtml = ''; for (let h = 10; h <= 18; h++) backRowsHtml += buildHoleRowHtml(h);
+
+      const formatTripleTotal = (ptsVal, scoreVal, puttVal, isGrand) => {
+        const pFmt = formatDirty22Points_(ptsVal, true);
+        const cls = isGrand ? 'sc-total-putt-val' : 'sc-sub-putt-val';
+        const sCls = isGrand ? 'sc-total-score-val' : 'sc-sub-score-val';
+        return `<span class="${cls}">${escapeHtml(pFmt.text || '0')}</span><span class="sc-sub-sep">·</span><span class="${sCls}">${escapeHtml(scoreVal)}</span><span class="sc-sub-sep">·</span><span class="${cls}">${escapeHtml(puttVal)}</span>`;
+      };
+
+      let frontHtml = `<table class="sc-table">${colgroupHtml}${theadHtml}<tbody>${frontRowsHtml}<tr class="sc-subtotal-row"><td class="sc-sub-label">Out</td><td class="sc-sub-par" colspan="2"><span class="sc-sub-par-val">${frontPar || '0'}</span></td>`;
+      visiblePlayers.forEach(({ pIdx }) => {
+        const fScore = nineTotals?.front?.[pIdx] !== '' ? nineTotals.front[pIdx] : '0';
+        const fPutts = frontHasPutts[pIdx] ? frontPuttTotals[pIdx] : '0';
+        frontHtml += `<td class="sc-sub-score" colspan="3">${formatTripleTotal(dirty22Totals?.front?.[pIdx], fScore, fPutts, false)}</td>`;
+      });
+      frontHtml += '<td class="sc-sub-par3"></td><td class="sc-sub-par3"></td></tr></tbody></table>';
+      document.getElementById('scorecardFrontWrap').innerHTML = frontHtml;
+
+      let backHtml = `<table class="sc-table">${colgroupHtml}${theadHtml}<tbody>${backRowsHtml}<tr class="sc-subtotal-row"><td class="sc-sub-label">In</td><td class="sc-sub-par" colspan="2"><span class="sc-sub-par-val">${backPar || '0'}</span></td>`;
+      visiblePlayers.forEach(({ pIdx }) => {
+        const bScore = nineTotals?.back?.[pIdx] !== '' ? nineTotals.back[pIdx] : '0';
+        const bPutts = backHasPutts[pIdx] ? backPuttTotals[pIdx] : '0';
+        backHtml += `<td class="sc-sub-score" colspan="3">${formatTripleTotal(dirty22Totals?.back?.[pIdx], bScore, bPutts, false)}</td>`;
+      });
+      backHtml += `<td class="sc-sub-par3"></td><td class="sc-sub-par3"></td></tr></tbody><tfoot><tr><td class="sc-total-label">Total</td><td class="sc-par-total" colspan="2"><span class="sc-total-par-val">${totalPar || '—'}</span></td>`;
+      visiblePlayers.forEach(({ pIdx }) => {
+        backHtml += `<td class="sc-putt-total" colspan="3">${formatTripleTotal(dirty22Totals?.total?.[pIdx], playerHasScore[pIdx] ? playerScoreTotals[pIdx] : '0', playerHasPutts[pIdx] ? playerPuttTotals[pIdx] : '0', true)}</td>`;
+      });
+      backHtml += '<td class="sc-par3-total"></td><td class="sc-par3-total"></td></tr><tr class="sc-net-row"><td class="sc-total-label" colspan="3">Net</td>';
+      visiblePlayers.forEach(({ pIdx }) => {
+        backHtml += `<td colspan="3">${escapeHtml(netTotals?.[pIdx] !== '' ? netTotals[pIdx] : '0')}</td>`;
+      });
+      backHtml += '<td class="sc-par3-total"></td><td class="sc-par3-total"></td></tr></tfoot></table>';
+      document.getElementById('scorecardBackWrap').innerHTML = backHtml;
+    }
+
+    function sumMatchPointsFromField(startHole, endHole, colIndex, fieldName) {
+      if (!allHolesData) return '—';
+      let sum = 0, hasAny = false;
+      for (let h = startHole; h <= endHole; h++) {
+        const pts = allHolesData[h]?.[fieldName]?.[colIndex];
+        if (Number.isFinite(pts)) { sum += pts; hasAny = true; }
+      }
+      return hasAny ? sum.toFixed(1) : '—';
+    }
+
+    function renderTeamJackwadTable() {
+      if (!allHolesData?.[1]) return;
+      const p = allHolesData[1].players || [];
+      const team1Title = `${escapeHtml(p[0]?.name || 'P1')} &amp; ${escapeHtml(p[1]?.name || 'P2')}`;
+      const team2Title = `${escapeHtml(p[2]?.name || 'P3')} &amp; ${escapeHtml(p[3]?.name || 'P4')}`;
+      const fmtJw = val => (val === null || val === undefined || val === '') ? '—' : (Number.isFinite(Number(val)) ? Number(val).toFixed(1) : escapeHtml(val));
+
+      const rows1To12 = (s, e) => {
+        let html = '';
+        for (let h = s; h <= e; h++) {
+          const jw = allHolesData[h]?.jackwad || {};
+          html += `<tr><td class="sc-hole-cell">${h}</td><td class="jw-run">${fmtJw(jw.team1Score)}</td><td class="jw-won">${escapeHtml(jw.team1Winner ?? '')}</td><td class="jw-stroke jw-team1-end">${escapeHtml(jw.team1Stroke ?? '')}</td><td class="jw-stroke">${escapeHtml(jw.team2Stroke ?? '')}</td><td class="jw-won">${escapeHtml(jw.team2Winner ?? '')}</td><td class="jw-run">${fmtJw(jw.team2Score)}</td></tr>`;
+        }
+        return html;
+      };
+      const head1To12 = `<thead><tr class="sc-group-row"><th class="sc-hole-col" rowspan="2">Hole</th><th class="jw-team1-group" colspan="3">${team1Title}</th><th colspan="3">${team2Title}</th></tr><tr class="sc-sub-row"><th>Score</th><th>Won</th><th class="jw-team1-end">Pops</th><th>Pops</th><th>Won</th><th>Score</th></tr></thead>`;
+
+      document.getElementById('teamJackwadCard1Wrap').innerHTML = `<table class="sc-table jw-table">${head1To12}<tbody>${rows1To12(1, 6)}<tr class="jw-subtotal-row"><td class="jw-sub-label">1–6</td><td class="jw-sub-cell jw-team1-end" colspan="3">${sumMatchPointsFromField(1, 6, 0, 'matchPoints')}</td><td class="jw-sub-cell" colspan="3">${sumMatchPointsFromField(1, 6, 1, 'matchPoints')}</td></tr></tbody></table>`;
+      document.getElementById('teamJackwadCard2Wrap').innerHTML = `<table class="sc-table jw-table">${head1To12}<tbody>${rows1To12(7, 12)}<tr class="jw-subtotal-row"><td class="jw-sub-label">7–12</td><td class="jw-sub-cell jw-team1-end" colspan="3">${sumMatchPointsFromField(7, 12, 0, 'matchPoints')}</td><td class="jw-sub-cell" colspan="3">${sumMatchPointsFromField(7, 12, 1, 'matchPoints')}</td></tr></tbody></table>`;
+
+      let rows13To18 = '';
+      for (let h = 13; h <= 18; h++) {
+        const jw = allHolesData[h]?.jackwad || {};
+        rows13To18 += `<tr><td class="sc-hole-cell">${h}</td><td class="sc-balls-cell">${escapeHtml(jw.balls ?? '')}</td><td class="jw-run">${fmtJw(jw.team1Score)}</td><td class="jw-stroke jw-team1-end">${escapeHtml(jw.team1Stroke ?? '')}</td><td class="jw-won">${escapeHtml(jw.won ?? '')}</td><td class="jw-stroke">${escapeHtml(jw.team2Stroke ?? '')}</td><td class="jw-run">${fmtJw(jw.team2Score)}</td></tr>`;
+      }
+      const head13To18 = `<thead><tr class="sc-group-row"><th class="sc-hole-balls-head" rowspan="2">Hole</th><th class="sc-hole-balls-head" rowspan="2">Balls</th><th class="jw-team1-group" colspan="2">${team1Title}</th><th class="jw-team-name-split" rowspan="2"><div class="jw-team-name-split-inner"><span>Won</span></div></th><th colspan="2">${team2Title}</th></tr><tr class="sc-sub-row"><th>Score</th><th class="jw-team1-end">Pops</th><th>Pops</th><th>Score</th></tr></thead>`;
+
+      document.getElementById('teamJackwadCard3Wrap').innerHTML = `<table class="sc-table jw-table jw-table-13-18">${head13To18}<tbody>${rows13To18}<tr class="jw-subtotal-row"><td class="jw-sub-label" colspan="2">13–18</td><td class="jw-sub-cell jw-team1-end" colspan="2"><span class="jw-footer-spill-left">${sumMatchPointsFromField(13, 18, 0, 'matchPoints')}</span></td><td class="jw-sub-won-spacer"></td><td class="jw-sub-cell" colspan="2"><span class="jw-footer-spill-right">${sumMatchPointsFromField(13, 18, 1, 'matchPoints')}</span></td></tr></tbody><tfoot><tr class="jw-grandtotal-row"><td class="jw-gt-label" colspan="2">Total</td><td class="jw-team1-end" colspan="2"><span class="jw-footer-spill-left">${fmtJw(jackwadTotals?.team1)}</span></td><td class="jw-gt-won-spacer"></td><td colspan="2"><span class="jw-footer-spill-right">${fmtJw(jackwadTotals?.team2)}</span></td></tr></tfoot></table>`;
+    }
+
+    function renderIndvJackwadTable() {
+      if (!allHolesData?.[1]) return;
+      const p = allHolesData[1].players || [];
+      const p4IsPar = isPlayer4Par_(allHolesData[1]);
+      const head = `<thead><tr class="sc-group-row"><th class="sc-hole-col" rowspan="2">Hole</th><th class="jw-team1-group" colspan="2">${escapeHtml(p[0]?.name || 'P1')} vs. ${escapeHtml(p[1]?.name || 'P2')}</th><th colspan="2">${escapeHtml(p[2]?.name || 'P3')} vs. ${escapeHtml(p4IsPar ? 'PAR' : (p[3]?.name || 'P4'))}</th></tr><tr class="sc-sub-row"><th>Won</th><th class="jw-team1-end">Pops</th><th>Pops</th><th>Won</th></tr></thead>`;
+      const rows = (s, e) => {
+        let html = '';
+        for (let h = s; h <= e; h++) {
+          const ijw = allHolesData[h]?.indvJackwad || {};
+          html += `<tr><td class="sc-hole-cell">${h}</td><td class="jw-won">${escapeHtml(ijw.team1Winner ?? '')}</td><td class="jw-stroke jw-team1-end">${escapeHtml(ijw.team1Stroke ?? '')}</td><td class="jw-stroke">${escapeHtml(ijw.team2Stroke ?? '')}</td><td class="jw-won">${escapeHtml(ijw.team2Winner ?? '')}</td></tr>`;
+        }
+        return html;
+      };
+      document.getElementById('indvJackwadCard1Wrap').innerHTML = `<table class="sc-table jw-table indv-jw-table">${head}<tbody>${rows(1, 6)}<tr class="jw-subtotal-row"><td class="jw-sub-label">1–6</td><td class="jw-sub-cell">${sumMatchPointsFromField(1, 6, 0, 'indvMatchPoints')}</td><td class="jw-sub-cell jw-team1-end">${sumMatchPointsFromField(1, 6, 1, 'indvMatchPoints')}</td><td class="jw-sub-cell">${sumMatchPointsFromField(1, 6, 2, 'indvMatchPoints')}</td><td class="jw-sub-cell">${sumMatchPointsFromField(1, 6, 3, 'indvMatchPoints')}</td></tr></tbody></table>`;
+      document.getElementById('indvJackwadCard2Wrap').innerHTML = `<table class="sc-table jw-table indv-jw-table">${head}<tbody>${rows(7, 12)}<tr class="jw-subtotal-row"><td class="jw-sub-label">7–12</td><td class="jw-sub-cell">${sumMatchPointsFromField(7, 12, 0, 'indvMatchPoints')}</td><td class="jw-sub-cell jw-team1-end">${sumMatchPointsFromField(7, 12, 1, 'indvMatchPoints')}</td><td class="jw-sub-cell">${sumMatchPointsFromField(7, 12, 2, 'indvMatchPoints')}</td><td class="jw-sub-cell">${sumMatchPointsFromField(7, 12, 3, 'indvMatchPoints')}</td></tr></tbody></table>`;
+      document.getElementById('indvJackwadCard3Wrap').innerHTML = `<table class="sc-table jw-table indv-jw-table">${head}<tbody>${rows(13, 18)}<tr class="jw-subtotal-row"><td class="jw-sub-label">13–18</td><td class="jw-sub-cell">${sumMatchPointsFromField(13, 18, 0, 'indvMatchPoints')}</td><td class="jw-sub-cell jw-team1-end">${sumMatchPointsFromField(13, 18, 1, 'indvMatchPoints')}</td><td class="jw-sub-cell">${sumMatchPointsFromField(13, 18, 2, 'indvMatchPoints')}</td><td class="jw-sub-cell">${sumMatchPointsFromField(13, 18, 3, 'indvMatchPoints')}</td></tr></tbody><tfoot><tr class="jw-grandtotal-row"><td class="jw-gt-label">Total</td><td class="indv-gt-cell">${sumMatchPointsFromField(1, 18, 0, 'indvMatchPoints')}</td><td class="indv-gt-cell jw-team1-end">${sumMatchPointsFromField(1, 18, 1, 'indvMatchPoints')}</td><td class="indv-gt-cell">${sumMatchPointsFromField(1, 18, 2, 'indvMatchPoints')}</td><td class="indv-gt-cell">${sumMatchPointsFromField(1, 18, 3, 'indvMatchPoints')}</td></tr></tfoot></table>`;
+    }
+
+    function saveLocalState() {
+      try {
+        localStorage.setItem(SCORECARD_CACHE_KEY, JSON.stringify({
+          currentHole, currentCourseName, currentRoundDate, currentTeeTime, loadedArchiveSheetName,
+          allHolesData, draftByHole, courseHandicaps, nineTotals, netTotals, dirty22Totals,
+          jackwadTotals, greenieOptions, holesPlayedCount, dismissed9HolePrompt, pendingByHole, inFlightBatch
+        }));
+      } catch {}
+    }
+
+    function loadLocalState() {
+      try { return JSON.parse(localStorage.getItem(SCORECARD_CACHE_KEY) || 'null'); } catch { return null; }
+    }
+
+    function getPendingCount() {
+      let total = Array.isArray(inFlightBatch?.changes) ? inFlightBatch.changes.length : 0;
+      Object.keys(pendingByHole).forEach(k => { total += pendingByHole[k]?.length || 0; });
+      return total;
+    }
+
+    function hasPendingChanges() { return getPendingCount() > 0; }
+
+    function queuePendingChange(hole, type, playerIndex, value) {
+      if (!pendingByHole[hole]) pendingByHole[hole] = [];
+      const existing = pendingByHole[hole].find(item => item.type === type && item.playerIndex === playerIndex);
+      if (existing) existing.value = value;
+      else pendingByHole[hole].push({ type, playerIndex, value });
+    }
+
+    function reapplyPendingToData(holesMap) {
+      const applyList = (holeNum, list) => {
+        const holeObj = holesMap[holeNum];
+        if (!holeObj?.players || !Array.isArray(list)) return;
+        list.forEach(change => {
+          const p = holeObj.players[change.playerIndex];
+          if (!p) return;
+          if (change.type === 'score') p.score = change.value === '' ? null : Number(change.value);
+          else p.putts = change.value === '' ? null : Number(change.value);
+        });
+      };
+      if (inFlightBatch) applyList(inFlightBatch.hole, inFlightBatch.changes);
+      Object.keys(pendingByHole).forEach(holeKey => applyList(Number(holeKey), pendingByHole[holeKey]));
+    }
+
+    function applyCalculatedData(payload) {
+      if (!allHolesData || !payload) return;
+      if (Array.isArray(payload.courseHandicaps)) courseHandicaps = payload.courseHandicaps;
+      applyParHandicap_();
+      if (payload.matchPointsByHole) Object.keys(payload.matchPointsByHole).forEach(k => { if (allHolesData[k]) allHolesData[k].matchPoints = payload.matchPointsByHole[k]; });
+      if (payload.netScoresByHole) Object.keys(payload.netScoresByHole).forEach(k => {
+        const holeObj = allHolesData[k];
+        if (holeObj?.players && Array.isArray(payload.netScoresByHole[k])) {
+          holeObj.players.forEach((player, i) => { const v = payload.netScoresByHole[k][i]; player.netScore = (v === '' || v === null || v === undefined) ? null : Number(v); });
+        }
+      });
+      if (payload.jackwadByHole) Object.keys(payload.jackwadByHole).forEach(k => { if (allHolesData[k]) allHolesData[k].jackwad = payload.jackwadByHole[k]; });
+      if (payload.indvMatchPointsByHole) Object.keys(payload.indvMatchPointsByHole).forEach(k => { if (allHolesData[k]) allHolesData[k].indvMatchPoints = payload.indvMatchPointsByHole[k]; });
+      if (payload.indvJackwadByHole) Object.keys(payload.indvJackwadByHole).forEach(k => { if (allHolesData[k]) allHolesData[k].indvJackwad = payload.indvJackwadByHole[k]; });
+      if (payload.par3QByHole) Object.keys(payload.par3QByHole).forEach(k => { if (allHolesData[k]) allHolesData[k].par3Q = payload.par3QByHole[k]; });
+      if (payload.puttInfoByHole) Object.keys(payload.puttInfoByHole).forEach(k => {
+        const holeObj = allHolesData[k];
+        if (holeObj?.players && Array.isArray(payload.puttInfoByHole[k])) holeObj.players.forEach((player, i) => { player.puttInfo = payload.puttInfoByHole[k][i] || ''; });
+      });
+      if (payload.nineTotals) nineTotals = payload.nineTotals;
+      if (payload.netTotals) netTotals = payload.netTotals;
+      if (payload.jackwadTotals) jackwadTotals = payload.jackwadTotals;
+      if (payload.dirty22Totals) dirty22Totals = payload.dirty22Totals;
+      if (Number.isFinite(Number(payload.holesPlayed))) holesPlayedCount = Math.max(0, Math.floor(Number(payload.holesPlayed)));
+      if (payload.dirty22ByHole) Object.keys(payload.dirty22ByHole).forEach(k => {
+        const d22 = payload.dirty22ByHole[k];
+        const holeObj = allHolesData[k];
+        if (holeObj && d22) {
+          holeObj.dirty22Pot = d22.pot || '';
+          holeObj.dirty22Greenie = d22.greenie || '';
+          if (Array.isArray(holeObj.players)) {
+            holeObj.players.forEach((player, i) => {
+              player.dirty22Points = d22.points?.[i] || '';
+              player.dirty22Escrow = d22.escrow?.[i] || '';
+            });
+          }
+        }
+      });
+      updateRoundActionButtons();
+      refreshActiveSubView();
+    }
+
+    function applyInitialPayload(payload, showReadyStatus, silentSync) {
+      if (!payload?.holes) return;
+      allHolesData = payload.holes;
+      if (Array.isArray(payload.courseHandicaps)) courseHandicaps = payload.courseHandicaps;
+      if (Array.isArray(payload.greenieOptions)) greenieOptions = payload.greenieOptions;
+      applyParHandicap_();
+      if (payload.nineTotals) nineTotals = payload.nineTotals;
+      if (payload.netTotals) netTotals = payload.netTotals;
+      if (payload.jackwadTotals) jackwadTotals = payload.jackwadTotals;
+      if (payload.dirty22Totals) dirty22Totals = payload.dirty22Totals;
+      if (Number.isFinite(Number(payload.holesPlayed))) holesPlayedCount = Math.max(0, Math.floor(Number(payload.holesPlayed)));
+      if (payload.roundDate) currentRoundDate = String(payload.roundDate).trim();
+      if (typeof payload.teeTime === 'string') currentTeeTime = payload.teeTime.trim();
+      updateCourseLabel(payload.course || '');
+      reapplyPendingToData(allHolesData);
+      saveLocalState();
+      updateTeeTimeTimerUI();
+      updateTopBarButtons();
+      renderHole(currentHole);
+      updateRoundActionButtons();
+      refreshActiveSubView();
+      if (!silentSync) {
+        if (hasPendingChanges()) { updateOfflineStatus(); scheduleSave(true); }
+        else if (showReadyStatus !== false) setStatus(typeof showReadyStatus === 'string' ? showReadyStatus : 'Ready');
+      }
+    }
+
+    function syncFromSheets(showLoadingText, statusOnComplete) {
+      if (!navigator.onLine) { if (!allHolesData) setStatus('Offline — no cached scorecard available.', true); else updateOfflineStatus(); return; }
+      if (sheetSyncInFlight) return;
+      sheetSyncInFlight = true;
+      lastSheetSyncAt = Date.now();
+      if (showLoadingText) setStatus('Loading scorecard…');
+      google.script.run
+        .withSuccessHandler(payload => {
+          sheetSyncInFlight = false;
+          applyInitialPayload(payload, statusOnComplete !== undefined ? statusOnComplete : 'Ready', showLoadingText === false && statusOnComplete === false);
+        })
+        .withFailureHandler(err => {
+          sheetSyncInFlight = false;
+          if (!allHolesData) setStatus(err?.message || 'Unable to load scorecard.', true);
+          else updateOfflineStatus();
+        })
+        .getScorecardData();
+    }
+
+    function ensureHoleDraft(holeNum) {
+      const holeObj = allHolesData?.[holeNum];
+      if (!holeObj?.players) return null;
+      const par = Number.isFinite(holeObj.par) ? holeObj.par : 4;
+      const p4IsPar = isPlayer4Par_(holeObj);
+      if (!draftByHole[holeNum]) draftByHole[holeNum] = {};
+      holeObj.players.forEach((player, idx) => {
+        const pIndex = Number.isInteger(player.index) ? player.index : idx;
+        const isParSlot = p4IsPar && pIndex === 3;
+        if (!draftByHole[holeNum][pIndex]) {
+          draftByHole[holeNum][pIndex] = { score: Number.isFinite(player.score) ? player.score : par, putts: isParSlot ? 0 : (Number.isFinite(player.putts) ? player.putts : 2) };
+        } else if (isParSlot) {
+          draftByHole[holeNum][pIndex].score = par;
+          draftByHole[holeNum][pIndex].putts = 0;
+        }
+      });
+      return draftByHole[holeNum];
+    }
+
+    function isHoleSubmitted(holeNum) {
+      const holeObj = allHolesData?.[holeNum];
+      if (!holeObj?.players) return false;
+      const p4IsPar = isPlayer4Par_(holeObj);
+      return holeObj.players.some((p, idx) => {
+        const pIdx = Number.isInteger(p.index) ? p.index : idx;
+        if ((p4IsPar && pIdx === 3) || isPlayerSlotBlank_(p, pIdx)) return false;
+        return Number.isFinite(p.score) || Number.isFinite(p.putts);
+      });
+    }
+
+    function syncHolePickerLabels() {
+      initHolePickerOptions();
+      const picker = document.getElementById('holePicker');
+      if (!picker) return;
+      Array.from(picker.options).forEach(opt => {
+        const num = Number(opt.value);
+        opt.textContent = isHoleSubmitted(num) ? `Hole ${num} ✓` : `Hole ${num}`;
+      });
+    }
+
+    function renderHole(holeNum) {
+      const data = allHolesData?.[holeNum];
+      if (!data) return;
+      currentHole = data.hole;
+      const holeDraft = ensureHoleDraft(currentHole);
+      const holeSubmitted = isHoleSubmitted(currentHole);
+      const p4IsPar = isPlayer4Par_(data);
+      const holePar = Number.isFinite(data.par) ? data.par : 4;
+
+      document.getElementById('holeNumber').textContent = data.hole;
+      syncHolePickerLabels();
+      document.getElementById('holePicker').value = String(data.hole);
+      document.getElementById('parValue').textContent = data.par === null ? '—' : data.par;
+      document.getElementById('handicapValue').textContent = data.handicap === null ? '—' : data.handicap;
+
+      const container = document.getElementById('players');
+      container.replaceChildren();
+
+      data.players.forEach((player, idx) => {
+        const pIndex = Number.isInteger(player.index) ? player.index : idx;
+        if (isPlayerSlotBlank_(player, pIndex) || (p4IsPar && pIndex === 3)) return;
+        const pDraft = holeDraft[pIndex] || { score: holePar, putts: 2 };
+        const card = document.createElement('article');
+        card.className = 'player' + (holeSubmitted ? ' saved' : '');
+
+        if (holeSubmitted) {
+          const badge = document.createElement('span');
+          badge.className = 'player-saved-badge';
+          badge.textContent = 'Saved';
+          card.appendChild(badge);
+        }
+
+        const name = document.createElement('div');
+        name.className = 'player-name';
+        const strokeMark = String(player.puttInfo ?? '').trim();
+        name.textContent = strokeMark ? `${player.name} ${strokeMark}` : player.name;
+
+        const controls = document.createElement('div');
+        controls.className = 'controls';
+        const minus = document.createElement('button'); minus.className = 'score-btn minus'; minus.type = 'button'; minus.textContent = '−'; minus.setAttribute('aria-label', 'Decrease score for ' + player.name); minus.onclick = () => changeScore(pIndex, -1);
+        const score = document.createElement('div'); score.className = 'score'; score.id = 'score-' + pIndex; score.textContent = pDraft.score;
+        const plus = document.createElement('button'); plus.className = 'score-btn'; plus.type = 'button'; plus.textContent = '+'; plus.setAttribute('aria-label', 'Increase score for ' + player.name); plus.onclick = () => changeScore(pIndex, 1);
+        controls.append(minus, score, plus);
+
+        const puttsSection = document.createElement('div'); puttsSection.className = 'putts-section';
+        const puttsLabel = document.createElement('div'); puttsLabel.className = 'putts-label'; puttsLabel.textContent = 'Putts';
+        const puttControls = document.createElement('div'); puttControls.className = 'controls';
+        const puttMinus = document.createElement('button'); puttMinus.className = 'putt-btn'; puttMinus.type = 'button'; puttMinus.textContent = '−'; puttMinus.setAttribute('aria-label', 'Decrease putts for ' + player.name); puttMinus.onclick = () => changePutts(pIndex, -1);
+        const putts = document.createElement('div'); putts.className = 'putts-count'; putts.id = 'putts-' + pIndex; putts.textContent = pDraft.putts;
+        const puttPlus = document.createElement('button'); puttPlus.className = 'putt-btn plus'; puttPlus.type = 'button'; puttPlus.textContent = '+'; puttPlus.setAttribute('aria-label', 'Increase putts for ' + player.name); puttPlus.onclick = () => changePutts(pIndex, 1);
+        puttControls.append(puttMinus, putts, puttPlus);
+        puttsSection.append(puttsLabel, puttControls);
+
+        card.append(name, controls, puttsSection);
+        container.appendChild(card);
+      });
+
+      updateGreenieDropdown(data);
+      updateNavButtons();
+      updateRoundActionButtons();
+    }
+
+    function updateGreenieDropdown(holeData) {
+      const card = document.getElementById('greenieEntryCard');
+      const select = document.getElementById('greenieWinnerSelect');
+      if (!card || !select) return;
+      const isPar3 = Number(holeData?.par) === 3;
+      card.classList.toggle('hidden', !isPar3);
+      if (!isPar3) return;
+
+      const opts = (Array.isArray(greenieOptions) && greenieOptions.length)
+        ? greenieOptions
+        : (holeData.players || []).map(p => String(p?.initials || p?.name || '').trim().toUpperCase()).filter(Boolean).concat(['X']);
+      const currentVal = String(holeData?.dirty22Greenie || '').trim().toUpperCase();
+      select.replaceChildren();
+      const blankOpt = document.createElement('option'); blankOpt.value = ''; blankOpt.textContent = '—'; select.appendChild(blankOpt);
+      opts.forEach(optVal => { const opt = document.createElement('option'); opt.value = optVal; opt.textContent = optVal; select.appendChild(opt); });
+      if (currentVal && !opts.includes(currentVal)) { const extra = document.createElement('option'); extra.value = currentVal; extra.textContent = currentVal; select.appendChild(extra); }
+      select.value = currentVal;
+    }
+
+    function handleGreenieChange(value) {
+      const cleanVal = String(value || '').trim().toUpperCase();
+      const holeObj = allHolesData?.[currentHole];
+      if (!holeObj) return;
+      holeObj.dirty22Greenie = cleanVal;
+      saveLocalState();
+      refreshActiveSubView();
+      if (!navigator.onLine) { setStatus('Offline — Greenie saved locally', false, true); return; }
+      setStatus('Saving Greenie for Hole ' + currentHole + '…');
+      google.script.run
+        .withSuccessHandler(res => {
+          if (res?.dirty22Totals) dirty22Totals = res.dirty22Totals;
+          if (res?.dirty22Greenie !== undefined) holeObj.dirty22Greenie = res.dirty22Greenie;
+          saveLocalState();
+          refreshActiveSubView();
+          setStatus('Greenie saved for Hole ' + currentHole);
+        })
+        .withFailureHandler(err => setStatus('Could not save Greenie: ' + (err?.message || err), true))
+        .saveGreenieWinner(currentHole, cleanVal);
+    }
+
+    function changeScore(playerIndex, delta) {
+      const holeObj = allHolesData?.[currentHole];
+      if (!holeObj || (isPlayer4Par_(holeObj) && playerIndex === 3)) return;
+      const pDraft = ensureHoleDraft(currentHole)?.[playerIndex];
+      if (!pDraft) return;
+      const next = Math.max(0, (Number.isFinite(pDraft.score) ? pDraft.score : 0) + delta);
+      pDraft.score = next;
+      const el = document.getElementById('score-' + playerIndex);
+      if (el) { el.textContent = next; el.classList.remove('blank'); }
+
+      const par = Number.isFinite(holeObj.par) ? holeObj.par : null;
+      let autoPutts = null;
+      if (par === 5) autoPutts = (next === 4 || next === 3) ? 1 : (next <= 2 ? 0 : 2);
+      else if (par !== null) autoPutts = (next === par - 1) ? 1 : (next <= par - 2 ? 0 : 2);
+      if (autoPutts !== null) {
+        pDraft.putts = autoPutts;
+        const puttEl = document.getElementById('putts-' + playerIndex);
+        if (puttEl) { puttEl.textContent = autoPutts; puttEl.classList.remove('blank'); }
+      }
+      saveLocalState();
+      setStatus('Tap Next to submit Hole ' + currentHole);
+    }
+
+    function changePutts(playerIndex, delta) {
+      const holeObj = allHolesData?.[currentHole];
+      if (!holeObj || (isPlayer4Par_(holeObj) && playerIndex === 3)) return;
+      const pDraft = ensureHoleDraft(currentHole)?.[playerIndex];
+      if (!pDraft) return;
+      const next = Math.max(0, (Number.isFinite(pDraft.putts) ? pDraft.putts : 0) + delta);
+      pDraft.putts = next;
+      const el = document.getElementById('putts-' + playerIndex);
+      if (el) { el.textContent = next; el.classList.remove('blank'); }
+      saveLocalState();
+      setStatus('Tap Next to submit Hole ' + currentHole);
+    }
+
+    function submitHoleDraft(holeNum) {
+      const holeObj = allHolesData?.[holeNum];
+      const holeDraft = ensureHoleDraft(holeNum);
+      if (!holeObj?.players || !holeDraft) return false;
+      const p4IsPar = isPlayer4Par_(holeObj);
+      const holePar = Number.isFinite(holeObj.par) ? holeObj.par : 4;
+      let changed = false;
+
+      holeObj.players.forEach((player, idx) => {
+        const pIndex = Number.isInteger(player.index) ? player.index : idx;
+        if (isPlayerSlotBlank_(player, pIndex)) return;
+        const isParSlot = p4IsPar && pIndex === 3;
+        const pDraft = holeDraft[pIndex] || { score: holePar, putts: isParSlot ? 0 : 2 };
+        const nextScore = isParSlot ? holePar : Number(pDraft.score);
+        const nextPutts = isParSlot ? 0 : Number(pDraft.putts);
+        if (player.score !== nextScore) { player.score = nextScore; queuePendingChange(holeNum, 'score', pIndex, nextScore); changed = true; }
+        if (player.putts !== nextPutts) { player.putts = nextPutts; queuePendingChange(holeNum, 'putts', pIndex, nextPutts); changed = true; }
+      });
+
+      if (changed) { saveLocalState(); refreshActiveSubView(); syncHolePickerLabels(); updateRoundActionButtons(); }
+      return changed;
+    }
+
+    function updateOfflineStatus() {
+      const count = getPendingCount();
+      if (count > 0) {
+        const label = count === 1 ? '1 change' : count + ' changes';
+        setStatus(navigator.onLine ? label + ' queued for sync…' : 'Offline — ' + label + ' saved on device', false, !navigator.onLine);
+      }
+    }
+
+    function scheduleSave(immediate) {
+      if (saveTimer) { clearTimeout(saveTimer); saveTimer = null; }
+      if (retryTimer) { clearTimeout(retryTimer); retryTimer = null; }
+      if (!navigator.onLine) { updateOfflineStatus(); return; }
+      if (immediate) flushPendingChanges();
+      else saveTimer = setTimeout(() => { saveTimer = null; flushPendingChanges(); }, 300);
+    }
+
+    function mergeBackFailedBatch(holeNum, batch) {
+      if (!Array.isArray(batch) || !batch.length) return;
+      if (!pendingByHole[holeNum]) pendingByHole[holeNum] = [];
+      batch.forEach(item => {
+        if (!pendingByHole[holeNum].some(q => q.type === item.type && q.playerIndex === item.playerIndex)) pendingByHole[holeNum].push(item);
+      });
+    }
+
+    function flushPendingChanges() {
+      if (saveInFlight || !navigator.onLine) return;
+      const holeKeys = Object.keys(pendingByHole).filter(h => pendingByHole[h]?.length > 0);
+      if (!holeKeys.length) return;
+      const targetHole = Number(holeKeys.includes(String(currentHole)) ? currentHole : holeKeys[0]);
+      const batch = pendingByHole[targetHole];
+      delete pendingByHole[targetHole];
+      inFlightBatch = { hole: targetHole, changes: batch };
+      saveInFlight = true;
+      saveLocalState();
+      setStatus('Saving hole ' + targetHole + '…');
+
+      google.script.run
+        .withSuccessHandler(result => {
+          saveInFlight = false; inFlightBatch = null;
+          applyCalculatedData(result);
+          saveLocalState();
+          if (hasPendingChanges()) flushPendingChanges();
+          else setStatus('Hole ' + targetHole + ' saved');
+        })
+        .withFailureHandler(() => {
+          saveInFlight = false;
+          const failed = inFlightBatch; inFlightBatch = null;
+          if (failed) mergeBackFailedBatch(failed.hole, failed.changes);
+          saveLocalState();
+          const count = getPendingCount();
+          const label = count === 1 ? '1 change' : count + ' changes';
+          setStatus(navigator.onLine ? 'Sync delayed (' + label + ' saved locally) · retrying in 15s' : 'Offline — ' + label + ' saved on device', false, true);
+          if (navigator.onLine && !retryTimer) retryTimer = setTimeout(() => { retryTimer = null; flushPendingChanges(); }, SAVE_RETRY_DELAY_MS);
+        })
+        .saveScorecardChanges(targetHole, batch);
+    }
+
+    function moveHole(direction) {
+      const target = currentHole + direction;
+      if (direction > 0) {
+        submitHoleDraft(currentHole);
+        scheduleSave(true);
+        if (currentHole === 18) return showNextHoleTransition('Round Complete', 'Scores Submitted', () => { renderHole(18); toggleSubView('scorecard'); });
+        if (target >= 1 && target <= 18) showNextHoleTransition('Hole ' + target, 'Scores Submitted', () => { renderHole(target); toggleSubView('scorecard'); });
+        return;
+      }
+      if (target >= 1 && target <= 18) renderHole(target);
+    }
+
+    function selectHole(value) {
+      const target = Number(value);
+      if (Number.isInteger(target) && target >= 1 && target <= 18 && target !== currentHole) renderHole(target);
+    }
+
+    function updateNavButtons() {
+      document.getElementById('previousButton').disabled = currentHole <= 1;
+      const next = document.getElementById('nextButton');
+      next.disabled = false;
+      next.textContent = 'Next ›';
+      document.getElementById('holePicker').disabled = false;
+    }
+
+    function setStatus(message, isError, isOffline) {
+      const el = document.getElementById('status');
+      el.className = 'status' + (isError ? ' error' : isOffline ? ' offline' : '');
+      el.replaceChildren();
+      if (!message) return;
+      el.textContent = message;
+      if (isOffline && navigator.onLine && hasPendingChanges()) {
+        const retry = document.createElement('button'); retry.type = 'button'; retry.className = 'retry-btn'; retry.textContent = 'Retry'; retry.onclick = () => flushPendingChanges();
+        el.appendChild(retry);
+      }
+    }
+
+    function updateTeeTimeTimerUI() {
+      const display = document.getElementById('timerDisplay');
+      if (!display) return;
+      const match = (!loadedArchiveSheetName && currentTeeTime) ? /^(\d{1,2}):(\d{2})$/.exec(currentTeeTime) : null;
+      if (!match) { display.classList.add('hidden'); display.textContent = '—'; return; }
+      const now = new Date();
+      const teeDate = new Date(now.getFullYear(), now.getMonth(), now.getDate(), Number(match[1]), Number(match[2]), 0, 0);
+      const diffMs = now.getTime() - teeDate.getTime();
+      if (diffMs < 0) {
+        const totalSecsUntil = Math.ceil(Math.abs(diffMs) / 1000);
+        const hU = Math.floor(totalSecsUntil / 3600), mU = Math.floor((totalSecsUntil % 3600) / 60), sPad = String(totalSecsUntil % 60).padStart(2, '0');
+        display.textContent = hU > 0 ? `Tee in ${hU}h ${mU}m ${sPad}s` : (mU > 0 ? `Tee in ${mU}m ${sPad}s` : `Tee in ${sPad}s`);
+      } else {
+        const totalSecs = Math.floor(diffMs / 1000), hrs = Math.floor(totalSecs / 3600), mins = Math.floor((totalSecs % 3600) / 60), secs = totalSecs % 60;
+        display.textContent = hrs > 0 ? `${hrs}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}` : `0:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      }
+      display.classList.remove('hidden');
+    }
+
+    window.addEventListener('online', () => { if (hasPendingChanges()) { setStatus('Back online — syncing pending scores…'); flushPendingChanges(); } else syncFromSheets(false, 'Back online'); });
+    window.addEventListener('offline', updateOfflineStatus);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') return;
+      if (document.activeElement && typeof document.activeElement.blur === 'function') document.activeElement.blur();
+      if (['home', 'roundSetup', 'history', 'deletePastRounds'].includes(activeView)) return;
+      if (!navigator.onLine || saveInFlight || hasPendingChanges() || (Date.now() - lastSheetSyncAt < VISIBILITY_SYNC_COOLDOWN_MS)) return;
+      syncFromSheets(false, false);
+    });
+    document.querySelectorAll('.setup-initials').forEach((input, idx) => input.addEventListener('input', () => { if (idx === 3) syncSetupPlayer4ParIndex_(); updateTopBarButtons(); }));
+
+    function openLiveShareDialog() {
+      const modal = document.getElementById('liveShareModal');
+      if (!modal) return;
+      modal.hidden = false;
+      resetLiveShareDialog();
+      setLiveShareMessage('Checking live scorecard link…');
+      if (!navigator.onLine) { setLiveShareMessage('A connection is required to manage Live View.'); return; }
+      google.script.run
+        .withSuccessHandler(status => status?.active && status?.url ? showLiveShareLink(status.url) : resetLiveShareDialog())
+        .withFailureHandler(err => setLiveShareMessage(err?.message || 'Could not check live link.'))
+        .getLiveShareStatus();
+    }
+
+    function closeLiveShareDialog() { const modal = document.getElementById('liveShareModal'); if (modal) modal.hidden = true; }
+
+    function resetLiveShareDialog() {
+      const createBtn = document.getElementById('createLiveShareBtn');
+      const details = document.getElementById('liveShareDetails');
+      const closeActions = document.getElementById('liveShareCloseActions');
+      const qr = document.getElementById('liveShareQr');
+      if (createBtn) { createBtn.hidden = false; createBtn.disabled = false; createBtn.textContent = 'Create Share Link'; }
+      if (details) details.hidden = true;
+      if (closeActions) closeActions.hidden = false;
+      if (qr) qr.replaceChildren();
+      setLiveShareMessage('Create a link that lets anyone watch this round. Viewers cannot edit scores.');
+    }
+
+    function setLiveShareMessage(message) { const el = document.getElementById('liveShareMessage'); if (el) el.textContent = message; }
+
+    function createLiveShareLink() {
+      const createBtn = document.getElementById('createLiveShareBtn');
+      if (!navigator.onLine) { setLiveShareMessage('A connection is required to create a Live View link.'); return; }
+      if (createBtn) { createBtn.disabled = true; createBtn.textContent = 'Creating…'; }
+      google.script.run
+        .withSuccessHandler(result => result?.url ? showLiveShareLink(result.url) : (resetLiveShareDialog(), setLiveShareMessage('Could not create live link.')))
+        .withFailureHandler(err => { if (createBtn) { createBtn.disabled = false; createBtn.textContent = 'Create Share Link'; } setLiveShareMessage(err?.message || 'Could not create live link.'); })
+        .createLiveScorecardShare();
+    }
+
+    function showLiveShareLink(url) {
+      document.getElementById('createLiveShareBtn').hidden = true;
+      document.getElementById('liveShareCloseActions').hidden = true;
+      document.getElementById('liveShareDetails').hidden = false;
+      document.getElementById('liveShareUrl').value = url;
+      setLiveShareMessage('Anyone with this link can watch the live scorecard. It stays read-only.');
+      const qr = document.getElementById('liveShareQr');
+      qr.replaceChildren();
+      if (typeof QRCode === 'function') new QRCode(qr, { text: url, width: 170, height: 170 });
+      else qr.textContent = 'QR code unavailable — use Copy Link.';
+    }
+
+    function copyLiveShareLink() {
+      const input = document.getElementById('liveShareUrl');
+      if (!input?.value) return;
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(input.value)
+          .then(() => setLiveShareMessage('Live scorecard link copied.'))
+          .catch(() => { input.focus(); input.select(); setLiveShareMessage('Press Copy to copy the link above.'); });
+      } else {
+        input.focus(); input.select(); setLiveShareMessage('Press Copy to copy the link above.');
+      }
+    }
+
+    function stopLiveScorecardSharing() {
+      if (!navigator.onLine) { setLiveShareMessage('A connection is required to stop sharing.'); return; }
+      setLiveShareMessage('Stopping live share…');
+      google.script.run
+        .withSuccessHandler(() => { resetLiveShareDialog(); setLiveShareMessage('Live link stopped. Anyone using the old link can no longer view this round.'); })
+        .withFailureHandler(err => setLiveShareMessage(err?.message || 'Could not stop sharing.'))
+        .stopLiveScorecardShare();
+    }
+
+    function openGpsWithTransition(event, url) {
+      event.preventDefault();
+      showNextHoleTransition('Roal Golf GPS', 'Loading Map...', () => window.open(url, '_blank', 'noopener,noreferrer'));
+    }
+
+    document.querySelectorAll('#statsView .chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#statsView .chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        loadStatsPage(btn.dataset.player);
+      });
+    });
+
+    function loadStatsPage(player, forceRefresh) {
+      currentStatsFilter = (player || currentStatsFilter || 'ALL').toUpperCase();
+      document.querySelectorAll('#statsView .chip').forEach(b => b.classList.toggle('active', b.dataset.player === currentStatsFilter));
+      if (!forceRefresh && cachedStatsBundle?.byFilter) {
+        const fastData = cachedStatsBundle.byFilter[currentStatsFilter] || cachedStatsBundle.byFilter.ALL || cachedStatsBundle.byFilter.RR;
+        if (fastData) { renderStatsPage(fastData); return; }
+      }
+      document.getElementById('statsMeta').textContent = 'Calculating stats…';
+      google.script.run
+        .withSuccessHandler(bundle => {
+          try {
+            cachedStatsBundle = bundle;
+            renderVersionTag(bundle?.version);
+            const data = bundle?.byFilter ? (bundle.byFilter[currentStatsFilter] || bundle.byFilter.ALL || bundle.byFilter.RR) : bundle;
+            if (!data || data.rounds18Count === undefined) {
+              document.getElementById('statsMeta').textContent = 'Stats data shape mismatch — check console or redeploy Code.gs';
+              return;
+            }
+            renderStatsPage(data);
+          } catch (e) { document.getElementById('statsMeta').textContent = 'Render error: ' + (e?.message || e); }
+        })
+        .withFailureHandler(err => { document.getElementById('statsMeta').textContent = 'Error: ' + (err?.message || err); })
+        .getStatsPageBundle(Boolean(forceRefresh));
+    }
+
+    function renderStatsPage(data) {
+      const fmt = v => (v === null || v === undefined || v === '') ? '—' : (Number.isFinite(Number(v)) ? Number(v).toFixed(1) : escapeHtml(v));
+      const rounds = data.rounds18Count ?? 0;
+      const filterLabel = data.filter || currentStatsFilter;
+      const isAll = filterLabel === 'ALL';
+      document.getElementById('statsMeta').textContent = `${rounds} eighteen-hole round(s) counted · Filter: ${filterLabel}`;
+      document.getElementById('statsAllOnly').style.display = isAll ? 'flex' : 'none';
+      document.getElementById('statsPlayerOnly').style.display = isAll ? 'none' : 'flex';
+
+      if (isAll) {
+        const q = data.par3Quarters || {};
+        const qPlayers = q.byPlayer || [];
+        document.getElementById('allPar3QPlayerRows').innerHTML = qPlayers.length
+          ? qPlayers.map(p => `<tr><td><strong>${escapeHtml(p.initials)}</strong></td><td>${fmt(p.total)}</td><td>${fmt(p.averagePerRound)}</td></tr>`).join('')
+          : '<tr><td colspan="3">No Par 3 Q\'s totals recorded.</td></tr>';
+
+        const top5 = q.top5Wins || [];
+        document.getElementById('top5QRows').innerHTML = top5.length
+          ? top5.map((w, i) => `<tr><td class="stats-jw-year">#${i + 1}</td><td><strong>${escapeHtml(w.initials || '—')}</strong></td><td>${escapeHtml(w.date || '—')}</td><td>${fmt(w.amount)}</td></tr>`).join('')
+          : '<tr><td colspan="4">No Par 3 Q\'s wins recorded.</td></tr>';
+
+        const jwRows = data.jackwadWinsByYear || [];
+        if (jwRows.length) {
+          const totalRrCb = jwRows.reduce((sum, r) => sum + (Number(r.rrCbWins) || 0), 0);
+          const totalMfPc = jwRows.reduce((sum, r) => sum + (Number(r.mfPcWins) || 0), 0);
+          const totalTies = jwRows.reduce((sum, r) => sum + (Number(r.ties) || 0), 0);
+          const totalRowHtml = `<tr class="stats-jw-total"><td>Total</td><td>${totalRrCb}</td><td>${totalMfPc}</td><td>${totalTies}</td></tr>`;
+          const yearRowsHtml = jwRows.map(row => `<tr><td>${escapeHtml(row.year)}</td><td>${escapeHtml(row.rrCbWins)}</td><td>${escapeHtml(row.mfPcWins)}</td><td>${escapeHtml(row.ties)}</td></tr>`).join('');
+          document.getElementById('jwYearRows').innerHTML = totalRowHtml + yearRowsHtml;
+        } else {
+          document.getElementById('jwYearRows').innerHTML = '<tr><td colspan="4">No Jackwad team data found.</td></tr>';
+        }
+        return;
+      }
+
+      const a = data.averages || {};
+      ['avgGross', 'avgNet', 'avgF9', 'avgB9', 'avgPar3', 'avgPar4', 'avgPar5'].forEach((id, i) => {
+        const keys = ['gross', 'net', 'front9', 'back9', 'par3', 'par4', 'par5'];
+        document.getElementById(id).textContent = fmt(a[keys[i]]);
+      });
+      const p = data.putting || {};
+      ['puttPerRound', 'puttGir', 'puttPar3', 'puttPar4', 'puttPar5'].forEach((id, i) => {
+        const keys = ['totalPerRound', 'gir', 'par3', 'par4', 'par5'];
+        document.getElementById(id).textContent = fmt(p[keys[i]]);
+      });
+      const idx = data.index || {};
+      document.getElementById('idxAvg').textContent = fmt(idx.average);
+      document.getElementById('idxHigh').textContent = fmt(idx.high);
+      document.getElementById('idxLow').textContent = fmt(idx.low);
+
+      const finishes = data.finishPercentages || {};
+      document.getElementById('finishRows').innerHTML = ['1st', '2nd', '3rd', '4th'].map((label, i) => {
+        const gPct = finishes.gross?.[i]?.pct ?? 0;
+        const nPct = finishes.net?.[i]?.pct ?? 0;
+        return `<div class="stats-finish-row"><div class="stats-place-label">${label}</div><div class="stats-bar-col"><div class="stats-bar-meta"><span>${fmt(gPct)}%</span></div><div class="stats-bar-track"><div class="stats-bar-fill" style="width:${gPct}%"></div></div></div><div class="stats-bar-col"><div class="stats-bar-meta"><span>${fmt(nPct)}%</span></div><div class="stats-bar-track"><div class="stats-bar-fill net" style="width:${nPct}%"></div></div></div></div>`;
+      }).join('');
+    }
+
+    (function initApp() {
+      initHomeLogo();
+      initHolePickerOptions();
+      renderVersionTag();
+      const cached = loadLocalState();
+      if (cached?.allHolesData) {
+        currentHole = Number.isInteger(cached.currentHole) ? cached.currentHole : 1;
+        currentCourseName = cached.currentCourseName || '';
+        currentRoundDate = cached.currentRoundDate || '';
+        currentTeeTime = cached.currentTeeTime || '';
+        loadedArchiveSheetName = cached.loadedArchiveSheetName || '';
+        allHolesData = cached.allHolesData;
+        draftByHole = cached.draftByHole || {};
+        courseHandicaps = Array.isArray(cached.courseHandicaps) ? cached.courseHandicaps : ['', '', '', ''];
+        applyParHandicap_();
+        nineTotals = cached.nineTotals || { front: ['', '', '', ''], back: ['', '', '', ''] };
+        netTotals = cached.netTotals || ['', '', '', ''];
+        jackwadTotals = cached.jackwadTotals || { team1: '', team2: '' };
+        dirty22Totals = cached.dirty22Totals || { front: ['', '', '', ''], back: ['', '', '', ''], total: ['', '', '', ''] };
+        greenieOptions = Array.isArray(cached.greenieOptions) ? cached.greenieOptions : [];
+        holesPlayedCount = Number(cached.holesPlayedCount || 0);
+        dismissed9HolePrompt = Boolean(cached.dismissed9HolePrompt);
+        pendingByHole = cached.pendingByHole || {};
+        if (cached.inFlightBatch) { mergeBackFailedBatch(cached.inFlightBatch.hole, cached.inFlightBatch.changes); inFlightBatch = null; }
+        setHistoryMode(loadedArchiveSheetName);
+        updateCourseLabel(currentCourseName);
+        updateTeeTimeTimerUI();
+        updateTopBarButtons();
+        renderHole(currentHole);
+      }
+      setInterval(updateTeeTimeTimerUI, 1000);
+      startPresenceHeartbeat();
+      syncFromSheets(false, false);
+    })();
+  </script>
+</body>
+</html>
+Displaying html_d22_2_updated.html.
