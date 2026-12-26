@@ -1,0 +1,45 @@
+const CACHE_NAME = "golf-scorecard-v1";
+const ASSETS_TO_CACHE = [
+  "./",
+  "./index.html",
+  "./manifest.webmanifest",
+  "./icons/icon-192.png",
+  "./icons/icon-512.png"
+  // Add any extra CSS or JS files here, e.g.:
+  // "./styles.css",
+  // "./app.js"
+];
+
+// 1. Install: pre-cache core scorecard files
+self.addEventListener("install", (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS_TO_CACHE))
+  );
+  self.skipWaiting();
+});
+
+// 2. Activate: remove older cache versions
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(
+        keys
+          .filter((key) => key !== CACHE_NAME)
+          .map((key) => caches.delete(key))
+      )
+    )
+  );
+  self.clients.claim();
+});
+
+// 3. Fetch: serve from cache first, fall back to network
+self.addEventListener("fetch", (event) => {
+  // Skip non-GET requests (like POST calls to Google Apps Script)
+  if (event.request.method !== "GET") return;
+
+  event.respondWith(
+    caches.match(event.request).then((cachedResponse) => {
+      return cachedResponse || fetch(event.request);
+    })
+  );
+});
